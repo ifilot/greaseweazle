@@ -1,0 +1,84 @@
+
+(rules PCB greaseweazle
+  (snap_angle 
+    fortyfive_degree
+  )
+  (autoroute_settings
+    (fanout off)
+    (autoroute on)
+    (postroute on)
+    (vias on)
+    (via_costs 50)
+    (plane_via_costs 5)
+    (start_ripup_costs 100)
+    (start_pass_no 2399)
+    (layer_rule F.Cu
+      (active on)
+      (preferred_direction horizontal)
+      (preferred_direction_trace_costs 1.0)
+      (against_preferred_direction_trace_costs 2.5)
+    )
+    (layer_rule B.Cu
+      (active on)
+      (preferred_direction vertical)
+      (preferred_direction_trace_costs 1.0)
+      (against_preferred_direction_trace_costs 1.7)
+    )
+  )
+  (rule
+    (width 200.0)
+    (clear 200.0)
+    (clear 100.0 (type smd_to_turn_gap))
+    (clear 50.0 (type smd_smd))
+  )
+  (padstack "Via[0-1]_600:300_um"
+    (shape
+      (circle F.Cu 600.0 0.0 0.0)
+    )
+    (shape
+      (circle B.Cu 600.0 0.0 0.0)
+    )
+    (attach off)
+  )
+  (via 
+    "Via[0-1]_600:300_um" "Via[0-1]_600:300_um" default
+  )
+  (via 
+    "Via[0-1]_600:300_um-kicad_default" "Via[0-1]_600:300_um" "kicad_default"
+  )
+  (via_rule
+    default "Via[0-1]_600:300_um"
+  )
+  (via_rule
+    "kicad_default" "Via[0-1]_600:300_um-kicad_default"
+  )
+  (class default
+    (clearance_class default)
+    (via_rule default)
+    (rule
+      (width 200.0)
+    )
+    (circuit 
+      (use_layer F.Cu B.Cu)
+    )
+  )
+  (class "kicad_default"
+    GND ~{RST} X01 X02 +3V3 +5V "Net-(U5-VBUS)" "Net-(D3-K)"
+    "Net-(JP1-A)" "Net-(D1-A)" ACTY "Net-(D2-A)" "Net-(J3-Pin_4)" ~{RDY} ~{INDEX} "Net-(J3-Pin_33)"
+    "~{RD_DAT}" "Net-(J3-Pin_10)" "Net-(J3-Pin_6)" ~{WPROT} "Net-(J3-Pin_14)" "Net-(J3-Pin_20)" ~{TRK00} "Net-(J3-Pin_16)"
+    "Net-(J3-Pin_18)" "Net-(J3-Pin_32)" "Net-(J3-Pin_12)" "Net-(J3-Pin_2)" WGI "Net-(J3-Pin_22)" SWDIO BOOT0
+    TXO SWCLK WGO RXI "unconnected-(J5-Pin_4-Pad4)" "USB_D-" "/M_USB_D-" "USB_D+"
+    "/M_USB_D+" "Net-(USB1-SHIELD)" "Net-(USB1-CC2)" "Net-(USB1-CC1)" ~{FLIPPY} ~{M0} SPARE1 ~{DENS}
+    SPARE2 ~{M1} ~{DIR} ~{DS0} ~{DS1} "~{WR_DAT}" "~{WR_GATE}" ~{STEP}
+    ~{SIDE} "unconnected-(U1-PC14-Pad3)" "unconnected-(U1-PB12-Pad25)" "unconnected-(U1-PA0-Pad10)" "unconnected-(U1-PA8-Pad29)" "unconnected-(U1-PB1-Pad19)" "unconnected-(U1-PB0-Pad18)" "unconnected-(U1-PB11-Pad22)"
+    "unconnected-(U1-PC15-Pad4)" "unconnected-(USB1-SBU1-Pad9)" "unconnected-(USB1-SBU2-Pad3)"
+    (clearance_class "kicad_default")
+    (via_rule kicad_default)
+    (rule
+      (width 200.0)
+    )
+    (circuit 
+      (use_layer F.Cu B.Cu)
+    )
+  )
+)
