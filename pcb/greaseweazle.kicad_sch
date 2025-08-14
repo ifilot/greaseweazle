@@ -11134,7 +11134,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x1206"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
 			(at 168.91 78.232 90)
 			(effects
 				(font
@@ -11421,7 +11421,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x1206"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
 			(at 168.91 52.832 90)
 			(effects
 				(font
@@ -12987,7 +12987,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x1206"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
 			(at 168.91 73.152 90)
 			(effects
 				(font
@@ -13472,7 +13472,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x1206"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
 			(at 168.91 75.692 90)
 			(effects
 				(font
@@ -13960,7 +13960,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x1206"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
 			(at 168.91 47.752 90)
 			(effects
 				(font
@@ -14113,7 +14113,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x1206"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
 			(at 168.91 57.912 90)
 			(effects
 				(font
@@ -14884,7 +14884,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x1206"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
 			(at 168.91 83.312 90)
 			(effects
 				(font
@@ -15311,7 +15311,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x1206"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
 			(at 168.91 45.212 90)
 			(effects
 				(font
@@ -16469,7 +16469,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x1206"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
 			(at 168.91 85.852 90)
 			(effects
 				(font
@@ -16953,7 +16953,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x1206"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
 			(at 168.91 80.772 90)
 			(effects
 				(font
@@ -17407,7 +17407,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x1206"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
 			(at 168.91 55.372 90)
 			(effects
 				(font
@@ -18260,7 +18260,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x1206"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
 			(at 168.91 50.292 90)
 			(effects
 				(font
