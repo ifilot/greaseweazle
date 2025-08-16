@@ -3337,7 +3337,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:R_Pack04_SIP_Split"
+		(symbol "Device:R_Pack04_Split"
 			(pin_names
 				(offset 0)
 				(hide yes)
@@ -3353,7 +3353,7 @@
 					)
 				)
 			)
-			(property "Value" "R_Pack04_SIP_Split"
+			(property "Value" "R_Pack04_Split"
 				(at 0 0 90)
 				(effects
 					(font
@@ -3361,7 +3361,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Resistor_THT:R_Array_SIP8"
+			(property "Footprint" ""
 				(at -2.032 0 90)
 				(effects
 					(font
@@ -3370,7 +3370,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
+			(property "Datasheet" "~"
 				(at 0 0 0)
 				(effects
 					(font
@@ -3379,7 +3379,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "4 resistor network, parallel topology, SIP package, split"
+			(property "Description" "4 resistor network, parallel topology, split"
 				(at 0 0 0)
 				(effects
 					(font
@@ -3397,7 +3397,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "R?Array?SIP*"
+			(property "ki_fp_filters" "DIP* SOIC* R*Array*Concave* R*Array*Convex* MSOP*"
 				(at 0 0 0)
 				(effects
 					(font
@@ -3406,7 +3406,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "R_Pack04_SIP_Split_0_1"
+			(symbol "R_Pack04_Split_0_1"
 				(rectangle
 					(start 1.016 2.54)
 					(end -1.016 -2.54)
@@ -3419,7 +3419,7 @@
 					)
 				)
 			)
-			(symbol "R_Pack04_SIP_Split_1_1"
+			(symbol "R_Pack04_Split_1_1"
 				(pin passive line
 					(at 0 3.81 270)
 					(length 1.27)
@@ -3430,7 +3430,7 @@
 							)
 						)
 					)
-					(number "2"
+					(number "8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3457,7 +3457,7 @@
 					)
 				)
 			)
-			(symbol "R_Pack04_SIP_Split_2_1"
+			(symbol "R_Pack04_Split_2_1"
 				(pin passive line
 					(at 0 3.81 270)
 					(length 1.27)
@@ -3468,7 +3468,7 @@
 							)
 						)
 					)
-					(number "4"
+					(number "7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3486,7 +3486,7 @@
 							)
 						)
 					)
-					(number "3"
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3495,7 +3495,7 @@
 					)
 				)
 			)
-			(symbol "R_Pack04_SIP_Split_3_1"
+			(symbol "R_Pack04_Split_3_1"
 				(pin passive line
 					(at 0 3.81 270)
 					(length 1.27)
@@ -3524,7 +3524,7 @@
 							)
 						)
 					)
-					(number "5"
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3533,7 +3533,7 @@
 					)
 				)
 			)
-			(symbol "R_Pack04_SIP_Split_4_1"
+			(symbol "R_Pack04_Split_4_1"
 				(pin passive line
 					(at 0 3.81 270)
 					(length 1.27)
@@ -3544,7 +3544,7 @@
 							)
 						)
 					)
-					(number "8"
+					(number "5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3562,7 +3562,7 @@
 							)
 						)
 					)
-					(number "7"
+					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -11110,16 +11110,17 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Pack04_SIP_Split")
-		(at 168.91 76.2 90)
-		(unit 1)
+		(lib_id "Device:R_Pack04_Split")
+		(at 168.91 48.26 270)
+		(mirror x)
+		(unit 3)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "00e4d3ea-a008-45fa-a87a-611363358547")
+		(uuid "01701a85-897b-45d9-9bd1-f15e2a8d2df7")
 		(property "Reference" "RN3"
-			(at 175.006 75.184 90)
+			(at 162.56 47.244 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11127,7 +11128,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 168.91 76.2 90)
+			(at 168.91 48.26 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11135,7 +11136,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
-			(at 168.91 78.232 90)
+			(at 168.91 50.292 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11143,8 +11144,8 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
-			(at 168.91 76.2 0)
+		(property "Datasheet" "~"
+			(at 168.91 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11152,44 +11153,44 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "4 resistor network, parallel topology, SIP package, split"
-			(at 168.91 76.2 0)
+		(property "Description" "4 resistor network, parallel topology, split"
+			(at 168.91 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
-		)
-		(pin "1"
-			(uuid "31503e45-79c3-491a-b7d4-ae5e49b8824b")
-		)
-		(pin "3"
-			(uuid "ba61ce2d-8302-4078-9895-a753ad4eea63")
-		)
-		(pin "5"
-			(uuid "8b603adc-bcd2-415b-8c9a-4c77e9790d7e")
-		)
-		(pin "7"
-			(uuid "d16ee255-0cb2-4fc4-867d-b2b899ad3999")
 		)
 		(pin "2"
-			(uuid "f201ff00-9a64-4a99-a262-e6dceebc813a")
+			(uuid "4c31b491-5196-4bd3-a913-0bdc06813c5b")
 		)
 		(pin "4"
-			(uuid "79528b17-9a28-4afb-9792-e7a7a8154098")
+			(uuid "9a3f0e5e-9512-4843-be15-93f7de1a77b2")
 		)
 		(pin "6"
-			(uuid "d76cff2b-a9cb-4166-b27a-6504e76865f9")
+			(uuid "a97f805b-87a7-43c3-a796-334de67f3155")
 		)
 		(pin "8"
-			(uuid "ee187784-1073-4f66-8698-94a1a71046d7")
+			(uuid "6eb11085-f524-4c35-8ac3-dea265c0c7b1")
+		)
+		(pin "7"
+			(uuid "92e0bcad-123a-46d8-9bbd-72a28213dce9")
+		)
+		(pin "3"
+			(uuid "c8823aaa-80b1-44dd-aa6c-7d5ecb32cd42")
+		)
+		(pin "1"
+			(uuid "59f8981a-b572-446e-ab9c-9f0a1badff26")
+		)
+		(pin "5"
+			(uuid "ac33956a-0cf1-4dd1-85df-36fdfbc18838")
 		)
 		(instances
-			(project ""
+			(project "greaseweazle"
 				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
 					(reference "RN3")
-					(unit 1)
+					(unit 3)
 				)
 			)
 		)
@@ -11329,6 +11330,92 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R_Pack04_Split")
+		(at 168.91 43.18 270)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0ab480b6-c557-47fd-9cea-5bf7f380f92d")
+		(property "Reference" "RN3"
+			(at 162.56 42.164 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 168.91 43.18 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
+			(at 168.91 45.212 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 168.91 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "4 resistor network, parallel topology, split"
+			(at 168.91 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "4c31b491-5196-4bd3-a913-0bdc06813c59")
+		)
+		(pin "4"
+			(uuid "9a3f0e5e-9512-4843-be15-93f7de1a77b0")
+		)
+		(pin "6"
+			(uuid "aaa6a7e7-eaf7-47d9-93d0-3522d6a905a7")
+		)
+		(pin "8"
+			(uuid "16785042-c197-4586-81bd-c98d612ab882")
+		)
+		(pin "7"
+			(uuid "92e0bcad-123a-46d8-9bbd-72a28213dce7")
+		)
+		(pin "3"
+			(uuid "ba86033b-fc7d-4a49-9c59-49237beca0d7")
+		)
+		(pin "1"
+			(uuid "5b314f4b-2b16-47fe-abb4-2f8a5d99aff3")
+		)
+		(pin "5"
+			(uuid "ac33956a-0cf1-4dd1-85df-36fdfbc18836")
+		)
+		(instances
+			(project "greaseweazle"
+				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
+					(reference "RN3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 209.55 101.6 90)
 		(unit 1)
@@ -11392,91 +11479,6 @@
 				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
 					(reference "C17")
 					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R_Pack04_SIP_Split")
-		(at 168.91 50.8 90)
-		(unit 4)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "116fbadb-0d44-4fd9-9376-aad5e1ac6485")
-		(property "Reference" "RN1"
-			(at 175.26 49.784 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 168.91 50.8 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
-			(at 168.91 52.832 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
-			(at 168.91 50.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "4 resistor network, parallel topology, SIP package, split"
-			(at 168.91 50.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "5"
-			(uuid "14ecf69d-98fa-4c92-809a-124c35dd2cda")
-		)
-		(pin "2"
-			(uuid "f1b6e9de-6fae-4d21-ad8a-c9c567084b63")
-		)
-		(pin "6"
-			(uuid "7cfe0f8a-6eb6-4d97-98ca-e98cd3848827")
-		)
-		(pin "3"
-			(uuid "99cfd3b5-5934-4254-afd2-bcac04f1f4eb")
-		)
-		(pin "7"
-			(uuid "f3b774bb-48f2-4d64-acb9-1021293e8d85")
-		)
-		(pin "8"
-			(uuid "821ea20d-d86d-457e-8f56-5c45fbfdad51")
-		)
-		(pin "1"
-			(uuid "4793ecb6-cd2a-47be-ad78-73b0a1bcacea")
-		)
-		(pin "4"
-			(uuid "d7e76ac4-5050-4967-b6b4-d5c25561204a")
-		)
-		(instances
-			(project ""
-				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
-					(reference "RN1")
-					(unit 4)
 				)
 			)
 		)
@@ -12145,6 +12147,92 @@
 				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
 					(reference "#PWR036")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Pack04_Split")
+		(at 168.91 45.72 270)
+		(mirror x)
+		(unit 2)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2097ad88-04d0-4cee-9f9c-7abf8219d01d")
+		(property "Reference" "RN3"
+			(at 162.56 44.704 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 168.91 45.72 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
+			(at 168.91 47.752 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 168.91 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "4 resistor network, parallel topology, split"
+			(at 168.91 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "56ed0b25-9acb-4608-980e-517e77cb8a06")
+		)
+		(pin "4"
+			(uuid "9a3f0e5e-9512-4843-be15-93f7de1a77b1")
+		)
+		(pin "6"
+			(uuid "aaa6a7e7-eaf7-47d9-93d0-3522d6a905a8")
+		)
+		(pin "8"
+			(uuid "6eb11085-f524-4c35-8ac3-dea265c0c7b0")
+		)
+		(pin "7"
+			(uuid "2af3cede-09b2-4a20-8e34-a094d16099d4")
+		)
+		(pin "3"
+			(uuid "ba86033b-fc7d-4a49-9c59-49237beca0d8")
+		)
+		(pin "1"
+			(uuid "59f8981a-b572-446e-ab9c-9f0a1badff25")
+		)
+		(pin "5"
+			(uuid "ac33956a-0cf1-4dd1-85df-36fdfbc18837")
+		)
+		(instances
+			(project "greaseweazle"
+				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
+					(reference "RN3")
+					(unit 2)
 				)
 			)
 		)
@@ -12963,91 +13051,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Pack04_SIP_Split")
-		(at 168.91 71.12 90)
-		(unit 3)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "3e2ab1e7-81e0-44d5-b83b-74576fa89a66")
-		(property "Reference" "RN2"
-			(at 175.26 70.104 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 168.91 71.12 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
-			(at 168.91 73.152 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
-			(at 168.91 71.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "4 resistor network, parallel topology, SIP package, split"
-			(at 168.91 71.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "4"
-			(uuid "7fe0ea65-f7e8-44db-bad1-9fc3f019b125")
-		)
-		(pin "1"
-			(uuid "de2ad50b-6f6f-48d4-9cd2-1dfddbcfb4f5")
-		)
-		(pin "7"
-			(uuid "48f686b2-3877-45b3-bdaf-4afb23dd8f19")
-		)
-		(pin "2"
-			(uuid "041d811d-d448-4a4e-8995-d8c76b28047c")
-		)
-		(pin "3"
-			(uuid "c719ded8-83a8-4058-b173-a092aa7b4f80")
-		)
-		(pin "5"
-			(uuid "53349f1f-834d-46b8-9e62-54c35c310ec5")
-		)
-		(pin "6"
-			(uuid "052fbb96-d85b-4857-90d5-b5df6d6a73f4")
-		)
-		(pin "8"
-			(uuid "5bc21aa9-e3f3-442b-aad2-7eaacc62539d")
-		)
-		(instances
-			(project ""
-				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
-					(reference "RN2")
-					(unit 3)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3V3")
 		(at 138.43 185.42 90)
 		(unit 1)
@@ -13448,16 +13451,16 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Pack04_SIP_Split")
-		(at 168.91 73.66 90)
-		(unit 4)
+		(lib_id "Device:R_Pack04_Split")
+		(at 168.91 81.28 90)
+		(unit 3)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "4f7f19a8-ba8b-4a4a-b5ce-d665c69a7a04")
-		(property "Reference" "RN2"
-			(at 175.26 72.644 90)
+		(uuid "517acf2d-2472-4a98-bda7-49507978076b")
+		(property "Reference" "RN1"
+			(at 175.26 80.264 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13465,7 +13468,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 168.91 73.66 90)
+			(at 168.91 81.28 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13473,7 +13476,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
-			(at 168.91 75.692 90)
+			(at 168.91 83.312 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13481,8 +13484,8 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
-			(at 168.91 73.66 0)
+		(property "Datasheet" "~"
+			(at 168.91 81.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13490,44 +13493,44 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "4 resistor network, parallel topology, SIP package, split"
-			(at 168.91 73.66 0)
+		(property "Description" "4 resistor network, parallel topology, split"
+			(at 168.91 81.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
-		)
-		(pin "4"
-			(uuid "7fe0ea65-f7e8-44db-bad1-9fc3f019b126")
-		)
-		(pin "1"
-			(uuid "de2ad50b-6f6f-48d4-9cd2-1dfddbcfb4f6")
-		)
-		(pin "7"
-			(uuid "48f686b2-3877-45b3-bdaf-4afb23dd8f1a")
 		)
 		(pin "2"
-			(uuid "041d811d-d448-4a4e-8995-d8c76b28047d")
+			(uuid "4c31b491-5196-4bd3-a913-0bdc06813c5b")
 		)
-		(pin "3"
-			(uuid "c719ded8-83a8-4058-b173-a092aa7b4f81")
-		)
-		(pin "5"
-			(uuid "53349f1f-834d-46b8-9e62-54c35c310ec6")
+		(pin "4"
+			(uuid "9a3f0e5e-9512-4843-be15-93f7de1a77b2")
 		)
 		(pin "6"
-			(uuid "052fbb96-d85b-4857-90d5-b5df6d6a73f5")
+			(uuid "525b0539-ee9e-4643-b5f3-2b4c8f9abf37")
 		)
 		(pin "8"
-			(uuid "5bc21aa9-e3f3-442b-aad2-7eaacc62539e")
+			(uuid "6eb11085-f524-4c35-8ac3-dea265c0c7b1")
+		)
+		(pin "7"
+			(uuid "92e0bcad-123a-46d8-9bbd-72a28213dce9")
+		)
+		(pin "3"
+			(uuid "f5ace8b1-a49c-4788-866a-04a2843f5893")
+		)
+		(pin "1"
+			(uuid "59f8981a-b572-446e-ab9c-9f0a1badff26")
+		)
+		(pin "5"
+			(uuid "ac33956a-0cf1-4dd1-85df-36fdfbc18838")
 		)
 		(instances
-			(project ""
+			(project "greaseweazle"
 				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
-					(reference "RN2")
-					(unit 4)
+					(reference "RN1")
+					(unit 3)
 				)
 			)
 		)
@@ -13729,6 +13732,91 @@
 				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
 					(reference "R6")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Pack04_Split")
+		(at 168.91 83.82 90)
+		(unit 4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "54fc73b2-4d0c-40f9-a96d-c69936c7f975")
+		(property "Reference" "RN1"
+			(at 175.26 82.804 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 168.91 83.82 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
+			(at 168.91 85.852 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 168.91 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "4 resistor network, parallel topology, split"
+			(at 168.91 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "4c31b491-5196-4bd3-a913-0bdc06813c5c")
+		)
+		(pin "4"
+			(uuid "a9667735-4dd9-4ff9-8773-e898b0593fa8")
+		)
+		(pin "6"
+			(uuid "aaa6a7e7-eaf7-47d9-93d0-3522d6a905aa")
+		)
+		(pin "8"
+			(uuid "6eb11085-f524-4c35-8ac3-dea265c0c7b2")
+		)
+		(pin "7"
+			(uuid "92e0bcad-123a-46d8-9bbd-72a28213dcea")
+		)
+		(pin "3"
+			(uuid "ba86033b-fc7d-4a49-9c59-49237beca0da")
+		)
+		(pin "1"
+			(uuid "59f8981a-b572-446e-ab9c-9f0a1badff27")
+		)
+		(pin "5"
+			(uuid "abd18613-7ee8-4c4c-90c2-efb65079fc21")
+		)
+		(instances
+			(project "greaseweazle"
+				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
+					(reference "RN1")
+					(unit 4)
 				)
 			)
 		)
@@ -13936,91 +14024,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Pack04_SIP_Split")
-		(at 168.91 45.72 90)
-		(unit 2)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "64716c56-1869-4b73-b82b-388f12e02fcd")
-		(property "Reference" "RN1"
-			(at 175.26 44.704 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 168.91 45.72 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
-			(at 168.91 47.752 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
-			(at 168.91 45.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "4 resistor network, parallel topology, SIP package, split"
-			(at 168.91 45.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "5"
-			(uuid "14ecf69d-98fa-4c92-809a-124c35dd2cdb")
-		)
-		(pin "2"
-			(uuid "f1b6e9de-6fae-4d21-ad8a-c9c567084b64")
-		)
-		(pin "6"
-			(uuid "7cfe0f8a-6eb6-4d97-98ca-e98cd3848828")
-		)
-		(pin "3"
-			(uuid "99cfd3b5-5934-4254-afd2-bcac04f1f4ec")
-		)
-		(pin "7"
-			(uuid "f3b774bb-48f2-4d64-acb9-1021293e8d86")
-		)
-		(pin "8"
-			(uuid "821ea20d-d86d-457e-8f56-5c45fbfdad52")
-		)
-		(pin "1"
-			(uuid "4793ecb6-cd2a-47be-ad78-73b0a1bcaceb")
-		)
-		(pin "4"
-			(uuid "d7e76ac4-5050-4967-b6b4-d5c25561204b")
-		)
-		(instances
-			(project ""
-				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
-					(reference "RN1")
-					(unit 2)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 93.98 96.52 90)
 		(unit 1)
@@ -14089,91 +14092,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Pack04_SIP_Split")
-		(at 168.91 55.88 90)
-		(unit 2)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "66760be4-89a3-4e9d-b95b-5674595cbb5a")
-		(property "Reference" "RN2"
-			(at 175.514 54.864 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 168.91 55.88 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
-			(at 168.91 57.912 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
-			(at 168.91 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "4 resistor network, parallel topology, SIP package, split"
-			(at 168.91 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "4"
-			(uuid "7fe0ea65-f7e8-44db-bad1-9fc3f019b127")
-		)
-		(pin "1"
-			(uuid "de2ad50b-6f6f-48d4-9cd2-1dfddbcfb4f7")
-		)
-		(pin "7"
-			(uuid "48f686b2-3877-45b3-bdaf-4afb23dd8f1b")
-		)
-		(pin "2"
-			(uuid "041d811d-d448-4a4e-8995-d8c76b28047e")
-		)
-		(pin "3"
-			(uuid "c719ded8-83a8-4058-b173-a092aa7b4f82")
-		)
-		(pin "5"
-			(uuid "53349f1f-834d-46b8-9e62-54c35c310ec7")
-		)
-		(pin "6"
-			(uuid "052fbb96-d85b-4857-90d5-b5df6d6a73f6")
-		)
-		(pin "8"
-			(uuid "5bc21aa9-e3f3-442b-aad2-7eaacc62539f")
-		)
-		(instances
-			(project ""
-				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
-					(reference "RN2")
-					(unit 2)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 135.89 97.79 0)
 		(unit 1)
@@ -14234,6 +14152,91 @@
 			(project "greaseweazle"
 				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
 					(reference "#FLG02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Pack04_Split")
+		(at 168.91 53.34 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "674aa81b-20b4-4bbe-bc29-399bf8a666f0")
+		(property "Reference" "RN2"
+			(at 175.006 52.324 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 168.91 53.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
+			(at 168.91 55.372 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 168.91 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "4 resistor network, parallel topology, split"
+			(at 168.91 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "4c31b491-5196-4bd3-a913-0bdc06813c59")
+		)
+		(pin "4"
+			(uuid "9a3f0e5e-9512-4843-be15-93f7de1a77b0")
+		)
+		(pin "6"
+			(uuid "aaa6a7e7-eaf7-47d9-93d0-3522d6a905a7")
+		)
+		(pin "8"
+			(uuid "45f5da4e-7c77-4195-9d81-5cc9717fc77d")
+		)
+		(pin "7"
+			(uuid "92e0bcad-123a-46d8-9bbd-72a28213dce7")
+		)
+		(pin "3"
+			(uuid "ba86033b-fc7d-4a49-9c59-49237beca0d7")
+		)
+		(pin "1"
+			(uuid "194c2a5f-466b-4a66-b8c9-245b68a1542f")
+		)
+		(pin "5"
+			(uuid "ac33956a-0cf1-4dd1-85df-36fdfbc18836")
+		)
+		(instances
+			(project "greaseweazle"
+				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
+					(reference "RN2")
 					(unit 1)
 				)
 			)
@@ -14860,91 +14863,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Pack04_SIP_Split")
-		(at 168.91 81.28 90)
-		(unit 3)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "89307ce2-35bc-45c4-bc0c-3c89f2c2cf6a")
-		(property "Reference" "RN3"
-			(at 175.26 80.264 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 168.656 81.28 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
-			(at 168.91 83.312 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
-			(at 168.91 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "4 resistor network, parallel topology, SIP package, split"
-			(at 168.91 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "31503e45-79c3-491a-b7d4-ae5e49b8824c")
-		)
-		(pin "3"
-			(uuid "ba61ce2d-8302-4078-9895-a753ad4eea64")
-		)
-		(pin "5"
-			(uuid "8b603adc-bcd2-415b-8c9a-4c77e9790d7f")
-		)
-		(pin "7"
-			(uuid "d16ee255-0cb2-4fc4-867d-b2b899ad399a")
-		)
-		(pin "2"
-			(uuid "f201ff00-9a64-4a99-a262-e6dceebc813b")
-		)
-		(pin "4"
-			(uuid "79528b17-9a28-4afb-9792-e7a7a8154099")
-		)
-		(pin "6"
-			(uuid "d76cff2b-a9cb-4166-b27a-6504e76865fa")
-		)
-		(pin "8"
-			(uuid "ee187784-1073-4f66-8698-94a1a71046d8")
-		)
-		(instances
-			(project ""
-				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
-					(reference "RN3")
-					(unit 3)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 147.32 161.29 90)
 		(unit 1)
@@ -15287,91 +15205,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Pack04_SIP_Split")
-		(at 168.91 43.18 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "940b6f4e-b72a-4160-ab14-a1634e057e92")
-		(property "Reference" "RN1"
-			(at 175.26 42.164 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 168.91 43.18 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
-			(at 168.91 45.212 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
-			(at 168.91 43.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "4 resistor network, parallel topology, SIP package, split"
-			(at 168.91 43.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "5"
-			(uuid "14ecf69d-98fa-4c92-809a-124c35dd2cdc")
-		)
-		(pin "2"
-			(uuid "f1b6e9de-6fae-4d21-ad8a-c9c567084b65")
-		)
-		(pin "6"
-			(uuid "7cfe0f8a-6eb6-4d97-98ca-e98cd3848829")
-		)
-		(pin "3"
-			(uuid "99cfd3b5-5934-4254-afd2-bcac04f1f4ed")
-		)
-		(pin "7"
-			(uuid "f3b774bb-48f2-4d64-acb9-1021293e8d87")
-		)
-		(pin "8"
-			(uuid "821ea20d-d86d-457e-8f56-5c45fbfdad53")
-		)
-		(pin "1"
-			(uuid "4793ecb6-cd2a-47be-ad78-73b0a1bcacec")
-		)
-		(pin "4"
-			(uuid "d7e76ac4-5050-4967-b6b4-d5c25561204c")
-		)
-		(instances
-			(project ""
-				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
-					(reference "RN1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 163.83 149.86 90)
 		(unit 1)
@@ -15572,6 +15405,91 @@
 				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
 					(reference "J1")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Pack04_Split")
+		(at 168.91 55.88 90)
+		(unit 2)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a08e0256-ce44-43e1-a993-d468f09dc14e")
+		(property "Reference" "RN2"
+			(at 175.26 54.864 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 168.91 55.88 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
+			(at 168.91 57.912 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 168.91 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "4 resistor network, parallel topology, split"
+			(at 168.91 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "7243b417-d10e-4157-88d8-bd8ecb187095")
+		)
+		(pin "4"
+			(uuid "9a3f0e5e-9512-4843-be15-93f7de1a77b1")
+		)
+		(pin "6"
+			(uuid "aaa6a7e7-eaf7-47d9-93d0-3522d6a905a8")
+		)
+		(pin "8"
+			(uuid "6eb11085-f524-4c35-8ac3-dea265c0c7b0")
+		)
+		(pin "7"
+			(uuid "96c1b0dd-2b0e-4d42-8a9e-a6765f22cfda")
+		)
+		(pin "3"
+			(uuid "ba86033b-fc7d-4a49-9c59-49237beca0d8")
+		)
+		(pin "1"
+			(uuid "59f8981a-b572-446e-ab9c-9f0a1badff25")
+		)
+		(pin "5"
+			(uuid "ac33956a-0cf1-4dd1-85df-36fdfbc18837")
+		)
+		(instances
+			(project "greaseweazle"
+				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
+					(reference "RN2")
+					(unit 2)
 				)
 			)
 		)
@@ -15882,6 +15800,176 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R_Pack04_Split")
+		(at 168.91 76.2 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a5a5217d-57a1-4ce5-b9c8-4d10d965bc40")
+		(property "Reference" "RN1"
+			(at 175.006 75.184 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 168.91 76.2 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
+			(at 168.91 78.232 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 168.91 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "4 resistor network, parallel topology, split"
+			(at 168.91 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "4c31b491-5196-4bd3-a913-0bdc06813c59")
+		)
+		(pin "4"
+			(uuid "9a3f0e5e-9512-4843-be15-93f7de1a77b0")
+		)
+		(pin "6"
+			(uuid "aaa6a7e7-eaf7-47d9-93d0-3522d6a905a7")
+		)
+		(pin "8"
+			(uuid "3c37f8fa-1c16-437b-95fd-8d9a22708e44")
+		)
+		(pin "7"
+			(uuid "92e0bcad-123a-46d8-9bbd-72a28213dce7")
+		)
+		(pin "3"
+			(uuid "ba86033b-fc7d-4a49-9c59-49237beca0d7")
+		)
+		(pin "1"
+			(uuid "bead6d56-e6c4-41ed-b73d-f2ea73ac1c9b")
+		)
+		(pin "5"
+			(uuid "ac33956a-0cf1-4dd1-85df-36fdfbc18836")
+		)
+		(instances
+			(project "greaseweazle"
+				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
+					(reference "RN1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Pack04_Split")
+		(at 168.91 78.74 90)
+		(unit 2)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a5e7b506-cb77-438e-8ae9-cd99c81ad682")
+		(property "Reference" "RN1"
+			(at 175.26 77.724 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 168.91 78.74 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
+			(at 168.91 80.772 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 168.91 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "4 resistor network, parallel topology, split"
+			(at 168.91 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "60190a20-b7b2-437c-894a-2bd90c79a522")
+		)
+		(pin "4"
+			(uuid "9a3f0e5e-9512-4843-be15-93f7de1a77b1")
+		)
+		(pin "6"
+			(uuid "aaa6a7e7-eaf7-47d9-93d0-3522d6a905a8")
+		)
+		(pin "8"
+			(uuid "6eb11085-f524-4c35-8ac3-dea265c0c7b0")
+		)
+		(pin "7"
+			(uuid "92555314-3ecf-49af-8a0c-db63af094433")
+		)
+		(pin "3"
+			(uuid "ba86033b-fc7d-4a49-9c59-49237beca0d8")
+		)
+		(pin "1"
+			(uuid "59f8981a-b572-446e-ab9c-9f0a1badff25")
+		)
+		(pin "5"
+			(uuid "ac33956a-0cf1-4dd1-85df-36fdfbc18837")
+		)
+		(instances
+			(project "greaseweazle"
+				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
+					(reference "RN1")
+					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 209.55 60.96 90)
 		(unit 1)
@@ -16029,6 +16117,92 @@
 				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
 					(reference "U5")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Pack04_Split")
+		(at 168.91 50.8 270)
+		(mirror x)
+		(unit 4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ae19d8ca-8823-4c17-9cb4-9bb5f7df123a")
+		(property "Reference" "RN3"
+			(at 162.56 49.784 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 168.91 50.8 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
+			(at 168.91 52.832 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 168.91 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "4 resistor network, parallel topology, split"
+			(at 168.91 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "4c31b491-5196-4bd3-a913-0bdc06813c5c")
+		)
+		(pin "4"
+			(uuid "be3754a9-3b59-43b9-b3eb-08517f6e1120")
+		)
+		(pin "6"
+			(uuid "aaa6a7e7-eaf7-47d9-93d0-3522d6a905aa")
+		)
+		(pin "8"
+			(uuid "6eb11085-f524-4c35-8ac3-dea265c0c7b2")
+		)
+		(pin "7"
+			(uuid "92e0bcad-123a-46d8-9bbd-72a28213dcea")
+		)
+		(pin "3"
+			(uuid "ba86033b-fc7d-4a49-9c59-49237beca0da")
+		)
+		(pin "1"
+			(uuid "59f8981a-b572-446e-ab9c-9f0a1badff27")
+		)
+		(pin "5"
+			(uuid "8402eac8-681b-4654-9b96-7a55e4b4d522")
+		)
+		(instances
+			(project "greaseweazle"
+				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
+					(reference "RN3")
+					(unit 4)
 				)
 			)
 		)
@@ -16445,91 +16619,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Pack04_SIP_Split")
-		(at 168.91 83.82 90)
-		(unit 4)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "b9099a5d-92a6-42e7-9ad0-f86710055cb7")
-		(property "Reference" "RN3"
-			(at 175.26 82.804 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 168.656 83.82 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
-			(at 168.91 85.852 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
-			(at 168.91 83.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "4 resistor network, parallel topology, SIP package, split"
-			(at 168.91 83.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "31503e45-79c3-491a-b7d4-ae5e49b8824d")
-		)
-		(pin "3"
-			(uuid "ba61ce2d-8302-4078-9895-a753ad4eea65")
-		)
-		(pin "5"
-			(uuid "8b603adc-bcd2-415b-8c9a-4c77e9790d80")
-		)
-		(pin "7"
-			(uuid "d16ee255-0cb2-4fc4-867d-b2b899ad399b")
-		)
-		(pin "2"
-			(uuid "f201ff00-9a64-4a99-a262-e6dceebc813c")
-		)
-		(pin "4"
-			(uuid "79528b17-9a28-4afb-9792-e7a7a815409a")
-		)
-		(pin "6"
-			(uuid "d76cff2b-a9cb-4166-b27a-6504e76865fb")
-		)
-		(pin "8"
-			(uuid "ee187784-1073-4f66-8698-94a1a71046d9")
-		)
-		(instances
-			(project ""
-				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
-					(reference "RN3")
-					(unit 4)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3V3")
 		(at 53.34 21.59 0)
 		(unit 1)
@@ -16929,91 +17018,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Pack04_SIP_Split")
-		(at 168.91 78.74 90)
-		(unit 2)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "c0cb6e86-9a82-4c8f-9776-8ef5aab25a55")
-		(property "Reference" "RN3"
-			(at 175.26 77.724 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 168.91 78.74 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
-			(at 168.91 80.772 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
-			(at 168.91 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "4 resistor network, parallel topology, SIP package, split"
-			(at 168.91 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "31503e45-79c3-491a-b7d4-ae5e49b8824e")
-		)
-		(pin "3"
-			(uuid "ba61ce2d-8302-4078-9895-a753ad4eea66")
-		)
-		(pin "5"
-			(uuid "8b603adc-bcd2-415b-8c9a-4c77e9790d81")
-		)
-		(pin "7"
-			(uuid "d16ee255-0cb2-4fc4-867d-b2b899ad399c")
-		)
-		(pin "2"
-			(uuid "f201ff00-9a64-4a99-a262-e6dceebc813d")
-		)
-		(pin "4"
-			(uuid "79528b17-9a28-4afb-9792-e7a7a815409b")
-		)
-		(pin "6"
-			(uuid "d76cff2b-a9cb-4166-b27a-6504e76865fc")
-		)
-		(pin "8"
-			(uuid "ee187784-1073-4f66-8698-94a1a71046da")
-		)
-		(instances
-			(project ""
-				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
-					(reference "RN3")
-					(unit 2)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 271.78 97.79 0)
 		(unit 1)
@@ -17383,16 +17387,16 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Pack04_SIP_Split")
-		(at 168.91 53.34 90)
-		(unit 1)
+		(lib_id "Device:R_Pack04_Split")
+		(at 168.91 73.66 90)
+		(unit 4)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "cdb528b5-6f70-4657-9264-2c6249ec1087")
+		(uuid "ce958205-524c-418d-83b3-bab96f6866f8")
 		(property "Reference" "RN2"
-			(at 175.26 52.324 90)
+			(at 175.26 72.644 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17400,7 +17404,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 168.91 53.34 90)
+			(at 168.91 73.66 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17408,7 +17412,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
-			(at 168.91 55.372 90)
+			(at 168.91 75.692 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17416,8 +17420,8 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
-			(at 168.91 53.34 0)
+		(property "Datasheet" "~"
+			(at 168.91 73.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17425,44 +17429,44 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "4 resistor network, parallel topology, SIP package, split"
-			(at 168.91 53.34 0)
+		(property "Description" "4 resistor network, parallel topology, split"
+			(at 168.91 73.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
-		)
-		(pin "4"
-			(uuid "7fe0ea65-f7e8-44db-bad1-9fc3f019b128")
-		)
-		(pin "1"
-			(uuid "de2ad50b-6f6f-48d4-9cd2-1dfddbcfb4f8")
-		)
-		(pin "7"
-			(uuid "48f686b2-3877-45b3-bdaf-4afb23dd8f1c")
 		)
 		(pin "2"
-			(uuid "041d811d-d448-4a4e-8995-d8c76b28047f")
+			(uuid "4c31b491-5196-4bd3-a913-0bdc06813c5c")
 		)
-		(pin "3"
-			(uuid "c719ded8-83a8-4058-b173-a092aa7b4f83")
-		)
-		(pin "5"
-			(uuid "53349f1f-834d-46b8-9e62-54c35c310ec8")
+		(pin "4"
+			(uuid "bd8c055a-0254-440a-aed2-dbec6cfdd4f3")
 		)
 		(pin "6"
-			(uuid "052fbb96-d85b-4857-90d5-b5df6d6a73f7")
+			(uuid "aaa6a7e7-eaf7-47d9-93d0-3522d6a905aa")
 		)
 		(pin "8"
-			(uuid "5bc21aa9-e3f3-442b-aad2-7eaacc6253a0")
+			(uuid "6eb11085-f524-4c35-8ac3-dea265c0c7b2")
+		)
+		(pin "7"
+			(uuid "92e0bcad-123a-46d8-9bbd-72a28213dcea")
+		)
+		(pin "3"
+			(uuid "ba86033b-fc7d-4a49-9c59-49237beca0da")
+		)
+		(pin "1"
+			(uuid "59f8981a-b572-446e-ab9c-9f0a1badff27")
+		)
+		(pin "5"
+			(uuid "a27e0a1e-32ec-486f-910c-93ba2c937ff1")
 		)
 		(instances
-			(project ""
+			(project "greaseweazle"
 				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
 					(reference "RN2")
-					(unit 1)
+					(unit 4)
 				)
 			)
 		)
@@ -17829,6 +17833,91 @@
 				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
 					(reference "R12")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Pack04_Split")
+		(at 168.91 71.12 90)
+		(unit 3)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d39289de-7a63-490b-bbbb-0386393a689d")
+		(property "Reference" "RN2"
+			(at 175.26 70.104 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 168.91 71.12 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
+			(at 168.91 73.152 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 168.91 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "4 resistor network, parallel topology, split"
+			(at 168.91 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "4c31b491-5196-4bd3-a913-0bdc06813c5b")
+		)
+		(pin "4"
+			(uuid "9a3f0e5e-9512-4843-be15-93f7de1a77b2")
+		)
+		(pin "6"
+			(uuid "fe5b84f2-0536-4191-ac2d-6cd39e0a6d28")
+		)
+		(pin "8"
+			(uuid "6eb11085-f524-4c35-8ac3-dea265c0c7b1")
+		)
+		(pin "7"
+			(uuid "92e0bcad-123a-46d8-9bbd-72a28213dce9")
+		)
+		(pin "3"
+			(uuid "73dc3790-d2a4-4729-a97c-ee12d2b8304c")
+		)
+		(pin "1"
+			(uuid "59f8981a-b572-446e-ab9c-9f0a1badff26")
+		)
+		(pin "5"
+			(uuid "ac33956a-0cf1-4dd1-85df-36fdfbc18838")
+		)
+		(instances
+			(project "greaseweazle"
+				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
+					(reference "RN2")
+					(unit 3)
 				)
 			)
 		)
@@ -18231,91 +18320,6 @@
 				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
 					(reference "#PWR035")
 					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R_Pack04_SIP_Split")
-		(at 168.91 48.26 90)
-		(unit 3)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "e1432836-2191-4e6f-90a5-211fb353f9e4")
-		(property "Reference" "RN1"
-			(at 175.26 47.244 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 168.91 48.26 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
-			(at 168.91 50.292 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
-			(at 168.91 48.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "4 resistor network, parallel topology, SIP package, split"
-			(at 168.91 48.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "5"
-			(uuid "14ecf69d-98fa-4c92-809a-124c35dd2cdd")
-		)
-		(pin "2"
-			(uuid "f1b6e9de-6fae-4d21-ad8a-c9c567084b66")
-		)
-		(pin "6"
-			(uuid "7cfe0f8a-6eb6-4d97-98ca-e98cd384882a")
-		)
-		(pin "3"
-			(uuid "99cfd3b5-5934-4254-afd2-bcac04f1f4ee")
-		)
-		(pin "7"
-			(uuid "f3b774bb-48f2-4d64-acb9-1021293e8d88")
-		)
-		(pin "8"
-			(uuid "821ea20d-d86d-457e-8f56-5c45fbfdad54")
-		)
-		(pin "1"
-			(uuid "4793ecb6-cd2a-47be-ad78-73b0a1bcaced")
-		)
-		(pin "4"
-			(uuid "d7e76ac4-5050-4967-b6b4-d5c25561204d")
-		)
-		(instances
-			(project ""
-				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
-					(reference "RN1")
-					(unit 3)
 				)
 			)
 		)
