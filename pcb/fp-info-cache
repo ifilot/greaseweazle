@@ -1,4 +1,4 @@
-25613376624154690
+25616887503804746
 Audio_Module
 Reverb_BTDR-1H
 Digital Reverberation Unit, http://www.belton.co.kr/inc/downfile.php?seq=17&file=pdf (footprint from http://www.uk-electronic.de/PDF/BTDR-1.pdf)
@@ -102705,6 +102705,20 @@ Wurth-632723300011-MaximumExtensionMount
 27
 components
 floppy_drive
+
+
+0
+0
+0
+components
+handsolder_10mm
+
+
+0
+0
+0
+components
+handsolder_15mm
 
 
 0
