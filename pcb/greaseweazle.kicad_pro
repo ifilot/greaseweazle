@@ -60,11 +60,11 @@
       ],
       "drc_exclusions": [
         [
-          "clearance|215515000|144160000|95f3441f-e9a7-4d65-b07e-202dfb2f1d70|e10bcc6e-55bc-4742-8b91-66843581fffa",
+          "clearance|102485000|67960000|95f3441f-e9a7-4d65-b07e-202dfb2f1d70|e10bcc6e-55bc-4742-8b91-66843581fffa",
           ""
         ],
         [
-          "clearance|221190000|144160000|5ed404a3-0baa-43dd-99cf-bed149dcd5ad|65bd6f06-a4dd-4e8b-8dcc-0af0f35399b7",
+          "clearance|108160000|67960000|5ed404a3-0baa-43dd-99cf-bed149dcd5ad|65bd6f06-a4dd-4e8b-8dcc-0af0f35399b7",
           ""
         ]
       ],

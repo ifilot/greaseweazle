@@ -4,6 +4,9 @@
 	(generator_version "9.0")
 	(uuid "2dd40eb8-67f6-4020-86b3-ceab1594604e")
 	(paper "A4")
+	(title_block
+		(date "2025-09-05")
+	)
 	(lib_symbols
 		(symbol "74ls07:74LS07"
 			(exclude_from_sim no)
@@ -4706,23 +4709,25 @@
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(property "Reference" "U"
-				(at 0 -0.254 0)
+			(property "Reference" "U1"
+				(at 6.35 -38.354 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
 			(property "Value" "AT32F403"
-				(at 0 -2.286 0)
+				(at 6.2387 -40.64 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "Package_QFP:LQFP-48_7x7mm_P0.5mm"
 				(at 0 0 0)
 				(effects
 					(font
@@ -5194,6 +5199,24 @@
 					)
 				)
 				(pin input line
+					(at -5.08 -39.37 90)
+					(length 2.54)
+					(name "VSS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "35"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
 					(at -2.54 39.37 270)
 					(length 2.54)
 					(name "VDD"
@@ -5276,6 +5299,24 @@
 						)
 					)
 					(number "48"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 2.54 -39.37 90)
+					(length 2.54)
+					(name "VSS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "47"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -6088,6 +6129,12 @@
 		(uuid "169d0f07-3ee9-4fa0-87ab-a046fd9b090c")
 	)
 	(junction
+		(at 53.34 110.49)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1e9d1609-5342-498d-aa18-bc9793974bf6")
+	)
+	(junction
 		(at 113.03 181.61)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6314,6 +6361,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "82511384-0a13-4976-aa8b-b02d1b527a69")
+	)
+	(junction
+		(at 50.8 110.49)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "86bc5ac7-b74e-49f4-8114-373606df8f96")
 	)
 	(junction
 		(at 271.78 95.25)
@@ -6576,6 +6629,10 @@
 	(no_connect
 		(at 139.7 127)
 		(uuid "1811e3c5-3267-4b24-8a11-30635543af5a")
+	)
+	(no_connect
+		(at 68.58 80.01)
+		(uuid "18f9988c-6437-485c-b691-1e4d74f5dd3d")
 	)
 	(no_connect
 		(at 36.83 92.71)
@@ -7079,6 +7136,16 @@
 	)
 	(wire
 		(pts
+			(xy 55.88 109.22) (xy 55.88 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2486fd48-7383-441a-8996-6a597bd38ff3")
+	)
+	(wire
+		(pts
 			(xy 191.77 39.37) (xy 191.77 50.8)
 		)
 		(stroke
@@ -7146,16 +7213,6 @@
 			(type default)
 		)
 		(uuid "2e339489-5fef-47ec-bad1-aafa2f4b7866")
-	)
-	(wire
-		(pts
-			(xy 184.15 71.12) (xy 184.15 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2e3e5c1f-b7e6-4596-b8d7-913ab6a2782e")
 	)
 	(wire
 		(pts
@@ -7669,6 +7726,16 @@
 	)
 	(wire
 		(pts
+			(xy 172.72 81.28) (xy 194.31 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "63e4d284-2cd4-4d8a-b51f-8462fcad1761")
+	)
+	(wire
+		(pts
 			(xy 265.43 95.25) (xy 271.78 95.25)
 		)
 		(stroke
@@ -8119,16 +8186,6 @@
 	)
 	(wire
 		(pts
-			(xy 172.72 81.28) (xy 194.31 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7cfdd7a8-90c6-4ce4-b413-9975ac44bb3c")
-	)
-	(wire
-		(pts
 			(xy 59.69 153.67) (xy 59.69 154.94)
 		)
 		(stroke
@@ -8369,6 +8426,16 @@
 	)
 	(wire
 		(pts
+			(xy 48.26 110.49) (xy 50.8 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "903a019b-41a3-4b3e-9f94-626b2e06286d")
+	)
+	(wire
+		(pts
 			(xy 36.83 36.83) (xy 33.02 36.83)
 		)
 		(stroke
@@ -8599,6 +8666,16 @@
 	)
 	(wire
 		(pts
+			(xy 184.15 71.12) (xy 184.15 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a6e59d5c-9606-467f-8253-f88956c80b13")
+	)
+	(wire
+		(pts
 			(xy 82.55 96.52) (xy 82.55 99.06)
 		)
 		(stroke
@@ -8726,6 +8803,16 @@
 			(type default)
 		)
 		(uuid "b01a460e-7a8a-461a-a248-3f9e71842257")
+	)
+	(wire
+		(pts
+			(xy 53.34 110.49) (xy 55.88 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b0ec4524-2b24-4679-b9f8-0cc064c278bf")
 	)
 	(wire
 		(pts
@@ -9105,7 +9192,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d023aae8-572d-4df5-a501-ac866b0a82b4")
+		(uuid "d07334d4-45ae-4853-b792-e2f45fb89a26")
 	)
 	(wire
 		(pts
@@ -9276,6 +9363,16 @@
 			(type default)
 		)
 		(uuid "dffa9ace-2fac-474a-86f2-45a70c374c55")
+	)
+	(wire
+		(pts
+			(xy 48.26 109.22) (xy 48.26 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e1427c5b-d148-4f83-8a60-7c3da8bb367b")
 	)
 	(wire
 		(pts
@@ -11287,7 +11384,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 213.36 24.4348 0)
 			(effects
 				(font
@@ -11441,7 +11538,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 213.36 100.6348 0)
 			(effects
 				(font
@@ -11646,74 +11743,6 @@
 			(project ""
 				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
 					(reference "USB1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 231.14 76.2 270)
-		(mirror x)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "122dcbf8-1ee7-4af2-b696-5aa90d5c3027")
-		(property "Reference" "R7"
-			(at 227.076 75.438 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1k"
-			(at 231.14 76.2 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 231.14 77.978 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 231.14 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 231.14 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "1abccf3e-a568-4175-9386-69886d30efc6")
-		)
-		(pin "2"
-			(uuid "90388629-cfb6-40aa-9c24-4034d0572cfd")
-		)
-		(instances
-			(project "greaseweazle"
-				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
-					(reference "R7")
 					(unit 1)
 				)
 			)
@@ -12042,7 +12071,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 123.19 62.5348 0)
 			(effects
 				(font
@@ -12262,7 +12291,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 246.0752 135.89 0)
 			(effects
 				(font
@@ -12396,7 +12425,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 123.19 49.8348 0)
 			(effects
 				(font
@@ -12531,7 +12560,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 90.17 69.088 90)
 			(effects
 				(font
@@ -12734,7 +12763,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 30.48 35.8648 0)
 			(effects
 				(font
@@ -12804,7 +12833,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Crystal:Crystal_SMD_5032-2Pin_5.0x3.2mm_HandSoldering"
+		(property "Footprint" "Crystal:Crystal_SMD_5032-2Pin_5.0x3.2mm"
 			(at 82.55 102.87 0)
 			(effects
 				(font
@@ -12874,7 +12903,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 218.1352 135.89 0)
 			(effects
 				(font
@@ -13000,7 +13029,7 @@
 				)
 			)
 		)
-		(property "Value" "2.4k"
+		(property "Value" "180"
 			(at 43.18 135.89 90)
 			(effects
 				(font
@@ -13008,7 +13037,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 44.958 135.89 90)
 			(effects
 				(font
@@ -13143,7 +13172,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 123.19 75.2348 0)
 			(effects
 				(font
@@ -13274,7 +13303,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 146.05 146.558 90)
 			(effects
 				(font
@@ -13452,7 +13481,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Pack04_Split")
-		(at 168.91 81.28 90)
+		(at 168.91 78.74 270)
 		(unit 3)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13460,7 +13489,7 @@
 		(dnp no)
 		(uuid "517acf2d-2472-4a98-bda7-49507978076b")
 		(property "Reference" "RN1"
-			(at 175.26 80.264 90)
+			(at 162.56 79.756 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13468,7 +13497,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 168.91 81.28 90)
+			(at 168.91 78.74 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13476,7 +13505,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
-			(at 168.91 83.312 90)
+			(at 168.91 76.708 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13485,7 +13514,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 168.91 81.28 0)
+			(at 168.91 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13494,7 +13523,7 @@
 			)
 		)
 		(property "Description" "4 resistor network, parallel topology, split"
-			(at 168.91 81.28 0)
+			(at 168.91 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13560,7 +13589,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 143.51 155.9052 0)
 			(effects
 				(font
@@ -13669,76 +13698,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 231.14 73.66 270)
-		(mirror x)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "528c62b8-57e7-4b4b-8fe5-656f9b9205df")
-		(property "Reference" "R6"
-			(at 227.076 72.644 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1k"
-			(at 231.14 73.66 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 231.14 75.438 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 231.14 73.66 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 231.14 73.66 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "fe7966cc-0989-4872-9b7a-b557d45bee77")
-		)
-		(pin "2"
-			(uuid "90b35e87-b2b5-4e20-90e4-003b7b6ef70f")
-		)
-		(instances
-			(project "greaseweazle"
-				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
-					(reference "R6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R_Pack04_Split")
-		(at 168.91 83.82 90)
+		(at 168.91 76.2 270)
 		(unit 4)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13746,7 +13707,7 @@
 		(dnp no)
 		(uuid "54fc73b2-4d0c-40f9-a96d-c69936c7f975")
 		(property "Reference" "RN1"
-			(at 175.26 82.804 90)
+			(at 162.56 77.216 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13754,7 +13715,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 168.91 83.82 90)
+			(at 168.91 76.2 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13762,7 +13723,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
-			(at 168.91 85.852 90)
+			(at 168.91 74.168 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13771,7 +13732,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 168.91 83.82 0)
+			(at 168.91 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13780,7 +13741,7 @@
 			)
 		)
 		(property "Description" "4 resistor network, parallel topology, split"
-			(at 168.91 83.82 0)
+			(at 168.91 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13906,7 +13867,7 @@
 				)
 			)
 		)
-		(property "Value" "5.1k"
+		(property "Value" "180"
 			(at 59.69 135.89 90)
 			(effects
 				(font
@@ -13914,7 +13875,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 61.468 135.89 90)
 			(effects
 				(font
@@ -14024,6 +13985,91 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R_Pack04_Split")
+		(at 231.14 76.2 270)
+		(unit 2)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6400cefe-3f39-4d77-b7b6-d7d279662ede")
+		(property "Reference" "RN4"
+			(at 224.79 77.47 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 231.14 76.2 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
+			(at 231.14 74.168 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 231.14 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "4 resistor network, parallel topology, split"
+			(at 231.14 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "7c16a683-97f9-4675-a15a-db6b08673ef7")
+		)
+		(pin "8"
+			(uuid "b545c711-9638-4e93-b0f4-557c3caec667")
+		)
+		(pin "1"
+			(uuid "b6d2dc71-b24f-44fd-871b-17667c09034f")
+		)
+		(pin "7"
+			(uuid "03aa76a6-97ae-4dfd-8bfb-d3447c11a9d1")
+		)
+		(pin "6"
+			(uuid "c5211da6-9993-435b-aba3-bea39b23948d")
+		)
+		(pin "3"
+			(uuid "2b5114e4-4b2a-4de0-8939-673420c2cd2d")
+		)
+		(pin "5"
+			(uuid "13fc631e-73b6-40d8-a2f9-249d0b40c0d1")
+		)
+		(pin "4"
+			(uuid "5dc70287-80c8-426a-986b-b9b5bb1e4c51")
+		)
+		(instances
+			(project ""
+				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
+					(reference "RN4")
+					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 93.98 96.52 90)
 		(unit 1)
@@ -14049,7 +14095,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 97.79 95.5548 0)
 			(effects
 				(font
@@ -14159,7 +14205,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Pack04_Split")
-		(at 168.91 53.34 90)
+		(at 168.91 53.34 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -14167,7 +14213,7 @@
 		(dnp no)
 		(uuid "674aa81b-20b4-4bbe-bc29-399bf8a666f0")
 		(property "Reference" "RN2"
-			(at 175.006 52.324 90)
+			(at 162.306 52.324 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14183,7 +14229,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
-			(at 168.91 55.372 90)
+			(at 168.91 51.308 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14337,7 +14383,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 231.4448 128.27 0)
 			(effects
 				(font
@@ -14538,7 +14584,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 123.19 37.1348 0)
 			(effects
 				(font
@@ -14605,7 +14651,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 90.17 110.1852 0)
 			(effects
 				(font
@@ -14741,7 +14787,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 183.8452 121.92 0)
 			(effects
 				(font
@@ -14811,7 +14857,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder"
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
 			(at 59.69 146.05 0)
 			(effects
 				(font
@@ -14863,6 +14909,91 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R_Pack04_Split")
+		(at 231.14 73.66 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8929d209-a700-4671-9605-20942d80bfee")
+		(property "Reference" "RN4"
+			(at 224.79 75.184 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 231.14 73.66 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
+			(at 231.14 71.628 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 231.14 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "4 resistor network, parallel topology, split"
+			(at 231.14 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "7c16a683-97f9-4675-a15a-db6b08673ef8")
+		)
+		(pin "8"
+			(uuid "b545c711-9638-4e93-b0f4-557c3caec668")
+		)
+		(pin "1"
+			(uuid "b6d2dc71-b24f-44fd-871b-17667c090350")
+		)
+		(pin "7"
+			(uuid "03aa76a6-97ae-4dfd-8bfb-d3447c11a9d2")
+		)
+		(pin "6"
+			(uuid "c5211da6-9993-435b-aba3-bea39b23948e")
+		)
+		(pin "3"
+			(uuid "2b5114e4-4b2a-4de0-8939-673420c2cd2e")
+		)
+		(pin "5"
+			(uuid "13fc631e-73b6-40d8-a2f9-249d0b40c0d2")
+		)
+		(pin "4"
+			(uuid "5dc70287-80c8-426a-986b-b9b5bb1e4c52")
+		)
+		(instances
+			(project ""
+				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
+					(reference "RN4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 147.32 161.29 90)
 		(unit 1)
@@ -14887,7 +15018,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 147.32 163.068 90)
 			(effects
 				(font
@@ -14955,7 +15086,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 261.62 97.028 90)
 			(effects
 				(font
@@ -15297,7 +15428,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Fuse:Fuse_0805_2012Metric_Pad1.15x1.40mm_HandSolder"
+		(property "Footprint" "Fuse:Fuse_0805_2012Metric"
 			(at 205.74 123.19 0)
 			(effects
 				(font
@@ -15411,7 +15542,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Pack04_Split")
-		(at 168.91 55.88 90)
+		(at 168.91 55.88 270)
 		(unit 2)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -15419,7 +15550,7 @@
 		(dnp no)
 		(uuid "a08e0256-ce44-43e1-a993-d468f09dc14e")
 		(property "Reference" "RN2"
-			(at 175.26 54.864 90)
+			(at 162.56 54.864 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15435,7 +15566,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
-			(at 168.91 57.912 90)
+			(at 168.91 53.848 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15801,7 +15932,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Pack04_Split")
-		(at 168.91 76.2 90)
+		(at 168.91 83.82 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -15809,7 +15940,7 @@
 		(dnp no)
 		(uuid "a5a5217d-57a1-4ce5-b9c8-4d10d965bc40")
 		(property "Reference" "RN1"
-			(at 175.006 75.184 90)
+			(at 162.814 84.836 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15817,7 +15948,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 168.91 76.2 90)
+			(at 168.91 83.82 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15825,7 +15956,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
-			(at 168.91 78.232 90)
+			(at 168.91 81.788 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15834,7 +15965,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 168.91 76.2 0)
+			(at 168.91 83.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15843,7 +15974,7 @@
 			)
 		)
 		(property "Description" "4 resistor network, parallel topology, split"
-			(at 168.91 76.2 0)
+			(at 168.91 83.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15886,7 +16017,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Pack04_Split")
-		(at 168.91 78.74 90)
+		(at 168.91 81.28 270)
 		(unit 2)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -15894,7 +16025,7 @@
 		(dnp no)
 		(uuid "a5e7b506-cb77-438e-8ae9-cd99c81ad682")
 		(property "Reference" "RN1"
-			(at 175.26 77.724 90)
+			(at 162.56 82.296 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15902,7 +16033,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 168.91 78.74 90)
+			(at 168.91 81.28 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15910,7 +16041,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
-			(at 168.91 80.772 90)
+			(at 168.91 79.248 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15919,7 +16050,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 168.91 78.74 0)
+			(at 168.91 81.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15928,7 +16059,7 @@
 			)
 		)
 		(property "Description" "4 resistor network, parallel topology, split"
-			(at 168.91 78.74 0)
+			(at 168.91 81.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16064,7 +16195,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6_Handsoldering"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
 			(at 184.15 143.51 0)
 			(effects
 				(font
@@ -16208,74 +16339,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 231.14 78.74 270)
-		(mirror x)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "ae4648c0-5f86-4be0-8c4e-b38cbdf02b91")
-		(property "Reference" "R8"
-			(at 227.076 77.978 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1k"
-			(at 231.14 78.74 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 231.14 80.518 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 231.14 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 231.14 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "5596616c-5e67-4fe5-a18b-62547f4372b9")
-		)
-		(pin "2"
-			(uuid "a645646a-7cfb-438e-8383-c94f5292e27a")
-		)
-		(instances
-			(project "greaseweazle"
-				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
-					(reference "R8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:FerriteBead")
 		(at 223.52 124.46 90)
 		(unit 1)
@@ -16301,7 +16364,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 223.52 126.238 90)
 			(effects
 				(font
@@ -16369,7 +16432,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 231.14 52.578 90)
 			(effects
 				(font
@@ -16412,6 +16475,91 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R_Pack04_Split")
+		(at 231.14 83.82 270)
+		(unit 4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b315850c-7a27-482d-8b72-a0799ea0a91d")
+		(property "Reference" "RN4"
+			(at 231.14 85.852 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 231.14 83.82 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
+			(at 231.14 81.788 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 231.14 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "4 resistor network, parallel topology, split"
+			(at 231.14 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "7c16a683-97f9-4675-a15a-db6b08673ef9")
+		)
+		(pin "8"
+			(uuid "b545c711-9638-4e93-b0f4-557c3caec669")
+		)
+		(pin "1"
+			(uuid "b6d2dc71-b24f-44fd-871b-17667c090351")
+		)
+		(pin "7"
+			(uuid "03aa76a6-97ae-4dfd-8bfb-d3447c11a9d3")
+		)
+		(pin "6"
+			(uuid "c5211da6-9993-435b-aba3-bea39b23948f")
+		)
+		(pin "3"
+			(uuid "2b5114e4-4b2a-4de0-8939-673420c2cd2f")
+		)
+		(pin "5"
+			(uuid "13fc631e-73b6-40d8-a2f9-249d0b40c0d3")
+		)
+		(pin "4"
+			(uuid "5dc70287-80c8-426a-986b-b9b5bb1e4c53")
+		)
+		(instances
+			(project ""
+				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
+					(reference "RN4")
+					(unit 4)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 116.84 177.8 180)
 		(unit 1)
@@ -16439,7 +16587,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 115.8748 173.99 0)
 			(effects
 				(font
@@ -16509,7 +16657,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 62.5348 176.53 0)
 			(effects
 				(font
@@ -17280,7 +17428,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 41.6052 176.53 0)
 			(effects
 				(font
@@ -17388,7 +17536,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Pack04_Split")
-		(at 168.91 73.66 90)
+		(at 168.91 73.66 270)
 		(unit 4)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -17396,7 +17544,7 @@
 		(dnp no)
 		(uuid "ce958205-524c-418d-83b3-bab96f6866f8")
 		(property "Reference" "RN2"
-			(at 175.26 72.644 90)
+			(at 162.56 74.676 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17412,7 +17560,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
-			(at 168.91 75.692 90)
+			(at 168.91 71.628 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17579,7 +17727,7 @@
 		(dnp no)
 		(uuid "cf72908e-896c-4c3c-847d-af5ae2c4b355")
 		(property "Reference" "U1"
-			(at 55.4833 109.22 0)
+			(at 59.69 108.204 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17588,7 +17736,7 @@
 			)
 		)
 		(property "Value" "AT32F403"
-			(at 55.372 111.506 0)
+			(at 59.5787 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17761,6 +17909,12 @@
 		(pin "17"
 			(uuid "0ebbb464-eb55-488a-a467-94d0cf97473e")
 		)
+		(pin "35"
+			(uuid "ecbb5064-caae-44e2-960f-6ed878d7c466")
+		)
+		(pin "47"
+			(uuid "c963fe74-3f92-4b8d-b8e6-3fe90457e546")
+		)
 		(instances
 			(project ""
 				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
@@ -17795,7 +17949,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 146.05 131.318 90)
 			(effects
 				(font
@@ -17839,7 +17993,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Pack04_Split")
-		(at 168.91 71.12 90)
+		(at 168.91 71.12 270)
 		(unit 3)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -17847,7 +18001,7 @@
 		(dnp no)
 		(uuid "d39289de-7a63-490b-bbbb-0386393a689d")
 		(property "Reference" "RN2"
-			(at 175.26 70.104 90)
+			(at 162.56 72.136 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17863,7 +18017,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
-			(at 168.91 73.152 90)
+			(at 168.91 69.088 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17948,7 +18102,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 261.62 93.218 90)
 			(effects
 				(font
@@ -18052,74 +18206,6 @@
 			(project "greaseweazle"
 				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
 					(reference "#PWR029")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 231.14 83.82 270)
-		(mirror x)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "d6494b91-6261-423b-b97a-bb922184a915")
-		(property "Reference" "R9"
-			(at 227.0735 82.804 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1k"
-			(at 231.14 83.82 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 231.14 85.598 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 231.14 83.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 231.14 83.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "83fe6cb3-7b84-4da8-b8f6-fd7e8a01d6d3")
-		)
-		(pin "2"
-			(uuid "bc3a057d-496e-49d2-915d-7ba08d6a99b4")
-		)
-		(instances
-			(project "greaseweazle"
-				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
-					(reference "R9")
 					(unit 1)
 				)
 			)
@@ -18325,6 +18411,91 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R_Pack04_Split")
+		(at 231.14 78.74 270)
+		(unit 3)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "dde91083-f6fa-41dc-8c16-e07e0d925b1e")
+		(property "Reference" "RN4"
+			(at 225.806 80.01 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 231.14 78.74 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0612"
+			(at 231.14 76.708 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 231.14 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "4 resistor network, parallel topology, split"
+			(at 231.14 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "7c16a683-97f9-4675-a15a-db6b08673efa")
+		)
+		(pin "8"
+			(uuid "b545c711-9638-4e93-b0f4-557c3caec66a")
+		)
+		(pin "1"
+			(uuid "b6d2dc71-b24f-44fd-871b-17667c090352")
+		)
+		(pin "7"
+			(uuid "03aa76a6-97ae-4dfd-8bfb-d3447c11a9d4")
+		)
+		(pin "6"
+			(uuid "c5211da6-9993-435b-aba3-bea39b239490")
+		)
+		(pin "3"
+			(uuid "2b5114e4-4b2a-4de0-8939-673420c2cd30")
+		)
+		(pin "5"
+			(uuid "13fc631e-73b6-40d8-a2f9-249d0b40c0d4")
+		)
+		(pin "4"
+			(uuid "5dc70287-80c8-426a-986b-b9b5bb1e4c54")
+		)
+		(instances
+			(project ""
+				(path "/2dd40eb8-67f6-4020-86b3-ceab1594604e"
+					(reference "RN4")
+					(unit 3)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:LED")
 		(at 43.18 146.05 90)
 		(unit 1)
@@ -18352,7 +18523,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder"
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
 			(at 43.18 146.05 0)
 			(effects
 				(font
@@ -19031,7 +19202,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 123.19 24.4348 0)
 			(effects
 				(font
@@ -19098,7 +19269,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 90.17 66.548 90)
 			(effects
 				(font
