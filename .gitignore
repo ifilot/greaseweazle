@@ -35,3 +35,6 @@ build/
 *.app
 *.lck
 *.zip
+
+# production files
+pcb/production
