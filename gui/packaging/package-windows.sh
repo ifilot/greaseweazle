@@ -32,6 +32,7 @@ else
   deployqt="windeployqt"
 fi
 "${deployqt}" --release --compiler-runtime --no-translations "${stage_dir}/GreaseGUI.exe"
+bash "${script_dir}/deploy-mingw-runtime.sh" "${stage_dir}"
 
 cp "${gui_dir}/THIRD_PARTY_LICENSES.md" "${stage_dir}/"
 cp "${repo_dir}/LICENSE" "${stage_dir}/LICENSE.txt"

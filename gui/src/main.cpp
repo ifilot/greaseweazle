@@ -6,6 +6,7 @@
 #include <QApplication>
 #include <QIcon>
 #include <QStyleFactory>
+#include <QStringList>
 
 int main(int argc, char *argv[])
 {
@@ -17,6 +18,12 @@ int main(int argc, char *argv[])
 
     application.setStyle(QStyleFactory::create(QStringLiteral("Fusion")));
     application.setWindowIcon(QIcon(QStringLiteral(":/app/greaseweazle.png")));
+
+    // Packaging runs this after installation. Reaching this point proves that
+    // Windows loaded the executable, Qt, and the matching compiler runtime.
+    if (application.arguments().contains(QStringLiteral("--deployment-check"))) {
+        return 0;
+    }
 
     MainWindow window;
     window.show();

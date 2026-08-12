@@ -46,3 +46,14 @@ open-source dynamic libraries). The packaging workflow uses dynamically linked
 Qt libraries and preserves them as separate files.
 
 Source and licensing information: <https://www.qt.io/licensing/open-source-lgpl-obligations>
+
+## MSYS2/MinGW runtime libraries
+
+The Windows packages include the compiler runtime and non-system libraries
+required by the MSYS2/MinGW Qt build. Their exact package names and versions,
+together with the license files supplied by those MSYS2 packages, are included
+under `licenses/msys2-runtime`. These libraries retain their respective
+upstream licenses; in particular, the GCC runtime libraries are distributed
+under GPLv3 with the GCC Runtime Library Exception.
+
+Source packages and build recipes: <https://packages.msys2.org/>

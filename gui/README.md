@@ -8,6 +8,9 @@ The current application version is **v0.1.0**. Windows builds are distributed
 as the graphical `GreaseGUI-v0.1.0-win64-setup.exe` installer and the optional
 portable `GreaseGUI-v0.1.0-win64.zip` archive.
 
+GitHub releases use the title **Patch v0.1.0** and the corresponding Git tag
+`v0.1.0`. Future releases follow the same `Patch vX.X.X` title convention.
+
 GreaseGUI is part of an independent repository which also contains a revised
 PCB/layout based on the published Greaseweazle schematics. This is an
 unofficial community derivative and is not maintained or endorsed by original
