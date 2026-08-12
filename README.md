@@ -48,15 +48,6 @@ Compatible Greaseweazle firmware is maintained by the original project. Refer
 to the [official firmware repository](https://github.com/keirf/greaseweazle-firmware)
 for firmware images and flashing instructions.
 
-## Repository layout
-
-| Path | Contents |
-| --- | --- |
-| [`gui/`](gui/) | GreaseGUI application, tests, assets, and packaging scripts |
-| [`pcb/`](pcb/) | KiCad schematic, PCB layout, symbols, footprints, and BOM |
-| [`img/`](img/) | Application and project artwork |
-| [`.github/workflows/gui.yml`](.github/workflows/gui.yml) | Multi-platform GUI builds and tag-only releases |
-
 ## Original project and credit
 
 [Greaseweazle](https://github.com/keirf/greaseweazle) was created by
