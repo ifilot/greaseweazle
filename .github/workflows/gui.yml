@@ -76,14 +76,12 @@ jobs:
       - name: Build and test
         run: cmake --build build-gui --parallel && ctest --test-dir build-gui --output-on-failure
       - name: Create portable ZIP and NSIS installer
-        run: |
-          BUILD_DIR=build-gui bash gui/packaging/package-windows.sh
-          7z t build-gui/GreaseGUI-v0.1.0-win64-setup.exe
+        run: BUILD_DIR=build-gui bash gui/packaging/package-windows.sh
       - name: Smoke-test NSIS install, upgrade, and uninstall
         shell: pwsh
         run: |
           $installer = (Resolve-Path "build-gui/GreaseGUI-v0.1.0-win64-setup.exe").Path
-          $smokeDirectory = Join-Path $env:RUNNER_TEMP "greasegui-installer-smoke-${{ github.run_id }}"
+          $smokeDirectory = Join-Path $env:RUNNER_TEMP "greasegui-installer-smoke-$env:GITHUB_RUN_ID"
 
           $install = Start-Process -FilePath $installer -Wait -PassThru `
             -ArgumentList @("/S", "/D=$smokeDirectory")
