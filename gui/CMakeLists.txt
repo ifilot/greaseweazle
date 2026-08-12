@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.21)
 
-project(GreaseGUI VERSION 0.1.0 LANGUAGES CXX)
+project(GreaseGUI VERSION 0.2.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -29,9 +29,13 @@ target_include_directories(gw_gui_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 qt_add_executable(greaseweazle-gui WIN32 MACOSX_BUNDLE
     src/aboutdialog.cpp
     src/aboutdialog.h
+    src/appstyle.cpp
+    src/appstyle.h
     src/main.cpp
     src/mainwindow.cpp
     src/mainwindow.h
+    src/selectionmenubutton.cpp
+    src/selectionmenubutton.h
     resources.qrc
 )
 if(WIN32)
@@ -46,9 +50,22 @@ set_target_properties(greaseweazle-gui PROPERTIES
     MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
 )
 
+# Keep optional, redistributable disk images beside the executable. GreaseGUI
+# discovers supported files in this directory at runtime, including subfolders.
+add_custom_command(TARGET greaseweazle-gui POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E remove_directory
+            "$<TARGET_FILE_DIR:greaseweazle-gui>/disk-images"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${CMAKE_CURRENT_SOURCE_DIR}/disk-images"
+            "$<TARGET_FILE_DIR:greaseweazle-gui>/disk-images"
+)
+
 install(TARGETS greaseweazle-gui
     BUNDLE DESTINATION .
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+)
+install(DIRECTORY disk-images/
+    DESTINATION ${CMAKE_INSTALL_BINDIR}/disk-images
 )
 
 if(BUILD_TESTING)

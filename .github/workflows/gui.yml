@@ -21,7 +21,7 @@ permissions:
   contents: read
 
 env:
-  GUI_VERSION: "0.1.0"
+  GUI_VERSION: "0.2.0"
 
 jobs:
   linux:

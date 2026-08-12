@@ -8,7 +8,6 @@
 #include "nativerunner.h"
 
 class QCheckBox;
-class QComboBox;
 class QLineEdit;
 class QListWidget;
 class QLabel;
@@ -17,6 +16,8 @@ class QProgressBar;
 class QPushButton;
 class QSpinBox;
 class QStackedWidget;
+class QToolButton;
+class SelectionMenuButton;
 
 class MainWindow final : public QMainWindow
 {
@@ -32,7 +33,8 @@ private:
     QWidget *createToolsPage();
     QWidget *createPage(const QString &title, const QString &subtitle, QWidget *content);
     QWidget *createFilePicker(QLineEdit *&field, QPushButton *&button);
-    QComboBox *createFormatCombo();
+    SelectionMenuButton *createFormatSelector();
+    QToolButton *createBundledImageMenu();
     void addNavigationItem(const QString &label, const QString &iconResource);
     void chooseReadOutput();
     void chooseWriteInput();
@@ -45,7 +47,9 @@ private:
     void loadSettings();
     void saveSettings();
     void updateDriveSummary();
-    QString selectedFormat(const QComboBox *combo) const;
+    void fitWindowToContents();
+    void resetBundledImageSelection();
+    QString selectedFormat(const SelectionMenuButton *selector) const;
     QString selectedDrive() const;
     QString deviceOverride() const;
 
@@ -60,19 +64,20 @@ private:
     QPushButton *m_cancelButton = nullptr;
 
     QLineEdit *m_readFile = nullptr;
-    QComboBox *m_readFormat = nullptr;
+    SelectionMenuButton *m_readFormat = nullptr;
     QLineEdit *m_readTracks = nullptr;
     QSpinBox *m_readRevolutions = nullptr;
     QSpinBox *m_readRetries = nullptr;
     QCheckBox *m_readNoClobber = nullptr;
 
     QLineEdit *m_writeFile = nullptr;
-    QComboBox *m_writeFormat = nullptr;
+    QToolButton *m_bundledImages = nullptr;
+    SelectionMenuButton *m_writeFormat = nullptr;
     QLineEdit *m_writeTracks = nullptr;
     QSpinBox *m_writeRetries = nullptr;
     QCheckBox *m_writePreErase = nullptr;
     QCheckBox *m_writeVerify = nullptr;
 
-    QComboBox *m_drive = nullptr;
+    SelectionMenuButton *m_drive = nullptr;
     QList<QWidget *> m_actionWidgets;
 };

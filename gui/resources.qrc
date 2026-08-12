@@ -8,8 +8,11 @@
     <file alias="drive-removable-media-symbolic.svg">assets/icons/drive-removable-media-symbolic.svg</file>
     <file alias="edit-clear-all-symbolic.svg">assets/icons/edit-clear-all-symbolic.svg</file>
     <file alias="media-floppy-symbolic.svg">assets/icons/media-floppy-symbolic.svg</file>
+    <file alias="media-floppy-3-5-symbolic.svg">assets/icons/media-floppy-3-5-symbolic.svg</file>
+    <file alias="media-floppy-5-25-symbolic.svg">assets/icons/media-floppy-5-25-symbolic.svg</file>
     <file alias="media-playback-start-symbolic.svg">assets/icons/media-playback-start-symbolic.svg</file>
     <file alias="pan-down-symbolic.svg">assets/icons/pan-down-symbolic.svg</file>
+    <file alias="pan-up-symbolic.svg">assets/icons/pan-up-symbolic.svg</file>
     <file alias="process-stop-symbolic.svg">assets/icons/process-stop-symbolic.svg</file>
     <file alias="view-refresh-symbolic.svg">assets/icons/view-refresh-symbolic.svg</file>
   </qresource>

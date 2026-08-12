@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "mainwindow.h"
+#include "appstyle.h"
 
 #include <QApplication>
 #include <QIcon>
@@ -14,9 +15,9 @@ int main(int argc, char *argv[])
     QCoreApplication::setOrganizationName(QStringLiteral("retrohacks.nl"));
     QCoreApplication::setOrganizationDomain(QStringLiteral("retrohacks.nl"));
     QCoreApplication::setApplicationName(QStringLiteral("GreaseGUI"));
-    QCoreApplication::setApplicationVersion(QStringLiteral("0.1.0"));
+    QCoreApplication::setApplicationVersion(QStringLiteral("0.2.0"));
 
-    application.setStyle(QStyleFactory::create(QStringLiteral("Fusion")));
+    application.setStyle(new AppStyle(QStyleFactory::create(QStringLiteral("Fusion"))));
     application.setWindowIcon(QIcon(QStringLiteral(":/app/greaseweazle.png")));
 
     // Packaging runs this after installation. Reaching this point proves that

@@ -4,13 +4,14 @@
 #include "mainwindow.h"
 
 #include "aboutdialog.h"
+#include "selectionmenubutton.h"
 
-#include <QAbstractItemView>
 #include <QApplication>
 #include <QAction>
 #include <QCheckBox>
-#include <QComboBox>
+#include <QCoreApplication>
 #include <QDateTime>
+#include <QDir>
 #include <QFileDialog>
 #include <QFile>
 #include <QFileInfo>
@@ -29,6 +30,7 @@
 #include <QPlainTextEdit>
 #include <QProgressBar>
 #include <QPushButton>
+#include <QRegularExpression>
 #include <QScrollArea>
 #include <QSettings>
 #include <QSizePolicy>
@@ -38,9 +40,87 @@
 #include <QStyle>
 #include <QTextCursor>
 #include <QTimer>
+#include <QToolButton>
 #include <QVBoxLayout>
 
+#include <algorithm>
+#include <functional>
+
 namespace {
+
+constexpr int ControlHeight = 38;
+
+void useStandardControlHeight(QWidget *widget)
+{
+    widget->setFixedHeight(ControlHeight);
+}
+
+struct DiskImageInfo {
+    QString format;
+    QString media;
+    QString iconResource;
+};
+
+quint16 littleEndian16(const QByteArray &data, int offset)
+{
+    if (offset + 1 >= data.size())
+        return 0;
+    return quint16(quint8(data[offset]))
+        | (quint16(quint8(data[offset + 1])) << 8);
+}
+
+DiskImageInfo identifyDiskImage(const QFileInfo &fileInfo)
+{
+    const QString extension = fileInfo.suffix().toLower();
+    if (extension == QStringLiteral("adf"))
+        return {QStringLiteral("amiga.amigados"),
+                QObject::tr("3.5-inch DD, 880 KB"),
+                QStringLiteral(":/icons/media-floppy-3-5-symbolic.svg")};
+    if (extension == QStringLiteral("scp"))
+        return {QStringLiteral("__scp__"), QObject::tr("Raw flux image"),
+                QStringLiteral(":/icons/applications-science-symbolic.svg")};
+
+    QFile image(fileInfo.absoluteFilePath());
+    QByteArray bootSector;
+    if (image.open(QIODevice::ReadOnly))
+        bootSector = image.read(64);
+    const int bytesPerSector = littleEndian16(bootSector, 11);
+    const int totalSectors = littleEndian16(bootSector, 19);
+    const int sectorsPerTrack = littleEndian16(bootSector, 24);
+    const qint64 imageBytes = fileInfo.size();
+
+    if ((bytesPerSector == 512 && totalSectors == 720 && sectorsPerTrack == 9)
+        || imageBytes == 368640) {
+        return {QStringLiteral("ibm.360"), QObject::tr("5.25-inch DD, 360 KB"),
+                QStringLiteral(":/icons/media-floppy-5-25-symbolic.svg")};
+    }
+    if ((bytesPerSector == 512 && totalSectors == 2400 && sectorsPerTrack == 15)
+        || imageBytes == 1228800) {
+        return {QStringLiteral("ibm.1200"), QObject::tr("5.25-inch HD, 1.2 MB"),
+                QStringLiteral(":/icons/media-floppy-5-25-symbolic.svg")};
+    }
+    if ((bytesPerSector == 512 && totalSectors == 1440 && sectorsPerTrack == 9)
+        || imageBytes == 737280) {
+        return {QStringLiteral("ibm.720"), QObject::tr("3.5-inch DD, 720 KB"),
+                QStringLiteral(":/icons/media-floppy-3-5-symbolic.svg")};
+    }
+    if ((bytesPerSector == 512 && totalSectors == 2880 && sectorsPerTrack == 18)
+        || imageBytes == 1474560) {
+        return {QStringLiteral("ibm.1440"), QObject::tr("3.5-inch HD, 1.44 MB"),
+                QStringLiteral(":/icons/media-floppy-3-5-symbolic.svg")};
+    }
+    return {{}, QObject::tr("Unrecognized disk geometry"),
+            QStringLiteral(":/icons/media-floppy-symbolic.svg")};
+}
+
+QString diskImageLabel(const QFileInfo &fileInfo)
+{
+    const QRegularExpression diskNumber(QStringLiteral("^disk[-_ ]*0*(\\d+)$"),
+                                        QRegularExpression::CaseInsensitiveOption);
+    const auto match = diskNumber.match(fileInfo.completeBaseName());
+    return match.hasMatch() ? QObject::tr("Disk %1").arg(match.captured(1).toInt())
+                            : fileInfo.completeBaseName();
+}
 
 QLabel *mutedLabel(const QString &text)
 {
@@ -74,7 +154,7 @@ QPushButton *primaryButton(const QString &text, const QString &icon = {})
 {
     auto *button = new QPushButton(text);
     button->setProperty("primary", true);
-    button->setMinimumHeight(42);
+    useStandardControlHeight(button);
     if (!icon.isEmpty())
         setButtonIcon(button, icon);
     return button;
@@ -103,8 +183,8 @@ MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
 {
     setWindowTitle(tr("GreaseGUI — Greaseweazle Floppy Disk Toolbox"));
-    resize(1100, 760);
-    setMinimumSize(880, 640);
+    resize(1100, 820);
+    setMinimumWidth(880);
 
     QFile styleFile(QStringLiteral(":/style/application.qss"));
     if (styleFile.open(QIODevice::ReadOnly))
@@ -163,7 +243,8 @@ MainWindow::MainWindow(QWidget *parent)
     driveFieldLayout->setSpacing(3);
     auto *driveLabel = new QLabel(tr("Floppy drive hookup"));
     driveLabel->setProperty("headerFieldLabel", true);
-    m_drive = new QComboBox;
+    m_drive = new SelectionMenuButton;
+    useStandardControlHeight(m_drive);
     m_drive->setMinimumWidth(310);
     m_drive->setIconSize(QSize(20, 20));
     const QIcon floppyIcon(QStringLiteral(":/icons/media-floppy-symbolic.svg"));
@@ -173,15 +254,13 @@ MainWindow::MainWindow(QWidget *parent)
     m_drive->addItem(removableDriveIcon, tr("Shugart bus — drive 0"), QStringLiteral("0"));
     m_drive->addItem(removableDriveIcon, tr("Shugart bus — drive 1"), QStringLiteral("1"));
     m_drive->addItem(removableDriveIcon, tr("Shugart bus — drive 2"), QStringLiteral("2"));
-    m_drive->setMaxVisibleItems(m_drive->count());
-    m_drive->view()->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     driveFieldLayout->addWidget(driveLabel);
     driveFieldLayout->addWidget(m_drive);
 
     auto *connectButton = primaryButton(tr("Connect"), QStringLiteral(":/icons/view-refresh-symbolic.svg"));
     connectButton->setToolTip(tr("Find the connected Greaseweazle and read its information."));
     connect(connectButton, &QPushButton::clicked, this, &MainWindow::refreshDevice);
-    connect(m_drive, &QComboBox::currentIndexChanged, this, [this](int) {
+    connect(m_drive, &SelectionMenuButton::currentIndexChanged, this, [this](int) {
         updateDriveSummary();
         saveSettings();
     });
@@ -235,6 +314,7 @@ MainWindow::MainWindow(QWidget *parent)
     m_progress->setRange(0, 1);
     m_progress->setValue(0);
     m_cancelButton = new QPushButton(tr("Cancel"));
+    useStandardControlHeight(m_cancelButton);
     setButtonIcon(m_cancelButton, QStringLiteral(":/icons/process-stop-symbolic.svg"));
     m_cancelButton->setVisible(false);
     connect(m_cancelButton, &QPushButton::clicked, &m_runner, &NativeRunner::cancel);
@@ -302,6 +382,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     loadSettings();
     updateDriveSummary();
+    QTimer::singleShot(0, this, &MainWindow::fitWindowToContents);
     QTimer::singleShot(250, this, &MainWindow::refreshDevice);
 }
 
@@ -346,7 +427,7 @@ QWidget *MainWindow::createHomePage()
     auto *headline = new QLabel(tr("Preserve and restore floppy disks"));
     headline->setProperty("heroTitle", true);
     introTextLayout->addWidget(headline);
-    introTextLayout->addWidget(mutedLabel(tr("Choose a task below. The application will guide you and show exactly what the device is doing.")));
+    introTextLayout->addWidget(mutedLabel(tr("Greaseweazle connects a computer to a floppy drive, capturing disks as image files and writing those images back to physical media.")));
     introLayout->addWidget(introIcon);
     introLayout->addWidget(introText, 1);
     layout->addWidget(intro);
@@ -373,7 +454,7 @@ QWidget *MainWindow::createHomePage()
     layout->addSpacing(12);
     layout->addWidget(tips);
 
-    return createPage(tr("Welcome"), tr("Native, direct Greaseweazle control—no command-line tools required."), content);
+    return createPage(tr("Welcome"), tr("Read, preserve, and restore floppy disks with a Greaseweazle USB interface."), content);
 }
 
 QWidget *MainWindow::createFilePicker(QLineEdit *&field, QPushButton *&button)
@@ -383,33 +464,118 @@ QWidget *MainWindow::createFilePicker(QLineEdit *&field, QPushButton *&button)
     layout->setContentsMargins(0, 0, 0, 0);
     layout->setSpacing(8);
     field = new QLineEdit;
+    useStandardControlHeight(field);
     field->setClearButtonEnabled(true);
     button = new QPushButton(tr("Browse…"));
+    useStandardControlHeight(button);
     setButtonIcon(button, QStringLiteral(":/icons/document-open-symbolic.svg"));
     layout->addWidget(field, 1);
     layout->addWidget(button);
     return container;
 }
 
-QComboBox *MainWindow::createFormatCombo()
+SelectionMenuButton *MainWindow::createFormatSelector()
 {
-    auto *combo = new QComboBox;
-    combo->setIconSize(QSize(20, 20));
+    auto *selector = new SelectionMenuButton;
+    useStandardControlHeight(selector);
+    selector->setIconSize(QSize(20, 20));
     const QIcon automaticIcon(QStringLiteral(":/icons/preferences-system-symbolic.svg"));
-    const QIcon diskIcon(QStringLiteral(":/icons/media-floppy-symbolic.svg"));
+    const QIcon disk35Icon(QStringLiteral(":/icons/media-floppy-3-5-symbolic.svg"));
+    const QIcon disk525Icon(QStringLiteral(":/icons/media-floppy-5-25-symbolic.svg"));
     const QIcon fluxIcon(QStringLiteral(":/icons/applications-science-symbolic.svg"));
-    combo->addItem(automaticIcon, tr("Automatic — infer from filename"), QString());
-    combo->insertSeparator(combo->count());
-    combo->addItem(diskIcon, tr("Amiga 3.5\" DD — 880 KB (.adf)"), QStringLiteral("amiga.amigados"));
-    combo->addItem(diskIcon, tr("Atari ST 3.5\" DD — 720 KB"), QStringLiteral("atarist.720"));
-    combo->addItem(diskIcon, tr("IBM PC 3.5\" HD — 1.44 MB"), QStringLiteral("ibm.1440"));
-    combo->addItem(diskIcon, tr("IBM PC 3.5\" DD — 720 KB"), QStringLiteral("ibm.720"));
-    combo->addItem(diskIcon, tr("IBM PC 5.25\" HD — 1.2 MB"), QStringLiteral("ibm.1200"));
-    combo->addItem(diskIcon, tr("IBM PC 5.25\" DD — 360 KB"), QStringLiteral("ibm.360"));
-    combo->insertSeparator(combo->count());
-    combo->addItem(fluxIcon, tr("Raw flux — SuperCard Pro (.scp)"), QStringLiteral("__scp__"));
-    combo->setMaxVisibleItems(combo->count());
-    return combo;
+    selector->addItem(automaticIcon, tr("Automatic — infer from filename"), QString());
+    selector->addItem(disk35Icon, tr("Amiga 3.5\" DD — 880 KB (.adf)"), QStringLiteral("amiga.amigados"));
+    selector->addItem(disk35Icon, tr("Atari ST 3.5\" DD — 720 KB"), QStringLiteral("atarist.720"));
+    selector->addItem(disk35Icon, tr("IBM PC 3.5\" HD — 1.44 MB"), QStringLiteral("ibm.1440"));
+    selector->addItem(disk35Icon, tr("IBM PC 3.5\" DD — 720 KB"), QStringLiteral("ibm.720"));
+    selector->addItem(disk525Icon, tr("IBM PC 5.25\" HD — 1.2 MB"), QStringLiteral("ibm.1200"));
+    selector->addItem(disk525Icon, tr("IBM PC 5.25\" DD — 360 KB"), QStringLiteral("ibm.360"));
+    selector->addItem(fluxIcon, tr("Raw flux — SuperCard Pro (.scp)"), QStringLiteral("__scp__"));
+    return selector;
+}
+
+QToolButton *MainWindow::createBundledImageMenu()
+{
+    auto *button = new QToolButton;
+    useStandardControlHeight(button);
+    button->setProperty("iconButton", true);
+    button->setProperty("imageLibrary", true);
+    button->setIcon(whiteButtonIcon(QStringLiteral(":/icons/media-floppy-3-5-symbolic.svg")));
+    button->setIconSize(QSize(18, 18));
+    button->setText(tr("  Choose an included disk image…"));
+    button->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    button->setPopupMode(QToolButton::InstantPopup);
+    button->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+
+    auto *rootMenu = new QMenu(button);
+    button->setMenu(rootMenu);
+
+    const QDir imageDirectory(QCoreApplication::applicationDirPath()
+                              + QStringLiteral("/disk-images"));
+    const QStringList supportedExtensions = {
+        QStringLiteral("adf"), QStringLiteral("img"), QStringLiteral("ima"),
+        QStringLiteral("st"), QStringLiteral("scp")
+    };
+    int imageCount = 0;
+    const QIcon folderIcon(QStringLiteral(":/icons/document-open-symbolic.svg"));
+    std::function<void(QMenu *, const QDir &, const QStringList &)> addDirectory;
+    addDirectory = [&](QMenu *parentMenu, const QDir &directory,
+                       const QStringList &breadcrumb) {
+        const QFileInfoList directories = directory.entryInfoList(
+            QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name | QDir::IgnoreCase);
+        QFileInfoList orderedDirectories = directories;
+        if (breadcrumb.isEmpty()) {
+            std::stable_sort(orderedDirectories.begin(), orderedDirectories.end(),
+                             [](const QFileInfo &left, const QFileInfo &right) {
+                return left.fileName() == QStringLiteral("MS-DOS")
+                    && right.fileName() != QStringLiteral("MS-DOS");
+            });
+        }
+        for (const QFileInfo &subdirectory : orderedDirectories) {
+            auto *submenu = parentMenu->addMenu(folderIcon, subdirectory.fileName());
+            addDirectory(submenu, QDir(subdirectory.absoluteFilePath()),
+                         breadcrumb + QStringList{subdirectory.fileName()});
+            if (submenu->isEmpty())
+                parentMenu->removeAction(submenu->menuAction());
+        }
+
+        const QFileInfoList files = directory.entryInfoList(
+            QDir::Files, QDir::Name | QDir::IgnoreCase);
+        for (const QFileInfo &fileInfo : files) {
+            if (!supportedExtensions.contains(fileInfo.suffix().toLower()))
+                continue;
+            const DiskImageInfo imageInfo = identifyDiskImage(fileInfo);
+            const QString diskLabel = diskImageLabel(fileInfo);
+            const QString actionLabel = tr("%1 — %2").arg(diskLabel, imageInfo.media);
+            auto *action = parentMenu->addAction(QIcon(imageInfo.iconResource), actionLabel);
+            action->setToolTip(fileInfo.absoluteFilePath());
+            action->setEnabled(!imageInfo.format.isEmpty());
+            connect(action, &QAction::triggered, this,
+                    [this, button, fileInfo, imageInfo, breadcrumb, diskLabel] {
+                m_writeFile->setText(QDir::toNativeSeparators(fileInfo.absoluteFilePath()));
+                const int formatIndex = m_writeFormat->findData(imageInfo.format);
+                if (formatIndex >= 0)
+                    m_writeFormat->setCurrentIndex(formatIndex);
+                button->setIcon(whiteButtonIcon(imageInfo.iconResource));
+                button->setText(QStringLiteral("  ")
+                                + (breadcrumb + QStringList{diskLabel}).join(
+                                      QStringLiteral("  ›  ")));
+                button->setToolTip(tr("%1\n%2").arg(
+                    imageInfo.media, QDir::toNativeSeparators(fileInfo.absoluteFilePath())));
+            });
+            ++imageCount;
+        }
+    };
+
+    addDirectory(rootMenu, imageDirectory, {});
+    if (imageCount == 0) {
+        auto *emptyAction = rootMenu->addAction(
+            QIcon(QStringLiteral(":/icons/media-floppy-symbolic.svg")),
+            tr("No included disk images installed"));
+        emptyAction->setEnabled(false);
+        button->setEnabled(false);
+    }
+    return button;
 }
 
 QWidget *MainWindow::createReadPage()
@@ -426,17 +592,20 @@ QWidget *MainWindow::createReadPage()
     connect(browse, &QPushButton::clicked, this, &MainWindow::chooseReadOutput);
     addFormRow(form, tr("Save image as"), picker, tr("The filename extension helps Greaseweazle choose the image type."));
 
-    m_readFormat = createFormatCombo();
+    m_readFormat = createFormatSelector();
     addFormRow(form, tr("Disk format"), m_readFormat, tr("Automatic is best when the image extension uniquely identifies the format."));
 
     m_readTracks = new QLineEdit;
+    useStandardControlHeight(m_readTracks);
     m_readTracks->setPlaceholderText(tr("All tracks (recommended)"));
     addFormRow(form, tr("Track range"), m_readTracks, tr("Advanced: for example c=0-79:h=0-1. Leave empty for the complete disk."));
 
     m_readRevolutions = new QSpinBox;
+    useStandardControlHeight(m_readRevolutions);
     m_readRevolutions->setRange(0, 20);
     m_readRevolutions->setSpecialValueText(tr("Automatic"));
     m_readRetries = new QSpinBox;
+    useStandardControlHeight(m_readRetries);
     m_readRetries->setRange(0, 20);
     m_readRetries->setValue(3);
     auto *readNumbers = new QWidget;
@@ -478,16 +647,26 @@ QWidget *MainWindow::createWritePage()
     auto *picker = createFilePicker(m_writeFile, browse);
     m_writeFile->setPlaceholderText(tr("Choose a disk image to write"));
     connect(browse, &QPushButton::clicked, this, &MainWindow::chooseWriteInput);
+    connect(m_writeFile, &QLineEdit::textEdited, this, [this] {
+        if (m_bundledImages)
+            resetBundledImageSelection();
+    });
+
+    m_bundledImages = createBundledImageMenu();
+    addFormRow(form, tr("Image library"), m_bundledImages,
+               tr("Choose by product, version, and disk number; the media type is detected automatically."));
     addFormRow(form, tr("Image file"), picker);
 
-    m_writeFormat = createFormatCombo();
+    m_writeFormat = createFormatSelector();
     addFormRow(form, tr("Disk format"), m_writeFormat);
 
     m_writeTracks = new QLineEdit;
+    useStandardControlHeight(m_writeTracks);
     m_writeTracks->setPlaceholderText(tr("All tracks (recommended)"));
     addFormRow(form, tr("Track range"), m_writeTracks, tr("Advanced: leave empty to write the entire image."));
 
     m_writeRetries = new QSpinBox;
+    useStandardControlHeight(m_writeRetries);
     m_writeRetries->setRange(0, 20);
     m_writeRetries->setValue(3);
     addFormRow(form, tr("Retries"), m_writeRetries);
@@ -527,6 +706,7 @@ QWidget *MainWindow::createToolsPage()
     infoTextLayout->addWidget(infoTitle);
     infoTextLayout->addWidget(mutedLabel(tr("Show the directly connected device's firmware, model, clock, and USB connection speed in the activity log.")));
     auto *infoButton = new QPushButton(tr("Refresh information"));
+    useStandardControlHeight(infoButton);
     setButtonIcon(infoButton, QStringLiteral(":/icons/view-refresh-symbolic.svg"));
     connect(infoButton, &QPushButton::clicked, this, &MainWindow::refreshDevice);
     m_actionWidgets << infoButton;
@@ -550,6 +730,7 @@ QWidget *MainWindow::createToolsPage()
     eraseTextLayout->addWidget(eraseTitle);
     eraseTextLayout->addWidget(mutedLabel(tr("Erase every track on the disk. This cannot be undone.")));
     auto *eraseButton = new QPushButton(tr("Erase disk…"));
+    useStandardControlHeight(eraseButton);
     eraseButton->setProperty("destructive", true);
     setButtonIcon(eraseButton, QStringLiteral(":/icons/edit-clear-all-symbolic.svg"));
     connect(eraseButton, &QPushButton::clicked, this, &MainWindow::startErase);
@@ -576,14 +757,16 @@ void MainWindow::chooseWriteInput()
         this, tr("Open disk image"), QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation),
         tr("Native disk images (*.adf *.img *.ima *.st *.scp);;All files (*)"));
     if (!path.isEmpty()) {
+        if (m_bundledImages)
+            resetBundledImageSelection();
         m_writeFile->setText(path);
         m_navigation->setCurrentRow(2);
     }
 }
 
-QString MainWindow::selectedFormat(const QComboBox *combo) const
+QString MainWindow::selectedFormat(const SelectionMenuButton *selector) const
 {
-    const QString value = combo->currentData().toString();
+    const QString value = selector->currentData().toString();
     return value == QStringLiteral("__scp__") ? QStringLiteral("scp") : value;
 }
 
@@ -725,4 +908,31 @@ void MainWindow::updateDriveSummary()
         return;
     m_driveSummary->setText(m_drive->currentText());
     m_driveSummary->setToolTip(tr("The selected floppy drive connection"));
+}
+
+void MainWindow::fitWindowToContents()
+{
+    if (!centralWidget() || !centralWidget()->layout())
+        return;
+
+    // QStackedWidget otherwise permits a page to become shorter than its form,
+    // which can clip input borders and spin-box controls on Windows.
+    m_pages->setMinimumHeight(m_pages->minimumSizeHint().height());
+    centralWidget()->layout()->activate();
+
+    const int requiredHeight = menuBar()->sizeHint().height()
+        + centralWidget()->minimumSizeHint().height();
+    setMinimumHeight(requiredHeight);
+    if (height() < requiredHeight)
+        resize(width(), requiredHeight);
+}
+
+void MainWindow::resetBundledImageSelection()
+{
+    if (!m_bundledImages)
+        return;
+    m_bundledImages->setIcon(
+        whiteButtonIcon(QStringLiteral(":/icons/media-floppy-3-5-symbolic.svg")));
+    m_bundledImages->setText(tr("  Choose an included disk image…"));
+    m_bundledImages->setToolTip({});
 }
