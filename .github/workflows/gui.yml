@@ -38,7 +38,10 @@ jobs:
       - name: Build and test
         run: cmake --build build-gui --parallel && ctest --test-dir build-gui --output-on-failure
       - name: Deploy application bundle
-        run: "$(brew --prefix qt)/bin/macdeployqt" build-gui/GreaseGUI.app -always-overwrite
+        run: |
+          "$(brew --prefix qt)/bin/macdeployqt" \
+            build-gui/GreaseGUI.app \
+            -always-overwrite
       - name: Archive
         run: ditto -c -k --sequesterRsrc --keepParent build-gui/GreaseGUI.app GreaseGUI-v0.1.0-macOS.zip
       - uses: actions/upload-artifact@v4
