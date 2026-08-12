@@ -1,0 +1,22 @@
+<RCC>
+  <qresource prefix="/icons">
+    <file alias="application-exit-symbolic.svg">assets/icons/application-exit-symbolic.svg</file>
+    <file alias="applications-science-symbolic.svg">assets/icons/applications-science-symbolic.svg</file>
+    <file alias="dialog-information-symbolic.svg">assets/icons/dialog-information-symbolic.svg</file>
+    <file alias="document-open-symbolic.svg">assets/icons/document-open-symbolic.svg</file>
+    <file alias="document-save-symbolic.svg">assets/icons/document-save-symbolic.svg</file>
+    <file alias="drive-removable-media-symbolic.svg">assets/icons/drive-removable-media-symbolic.svg</file>
+    <file alias="edit-clear-all-symbolic.svg">assets/icons/edit-clear-all-symbolic.svg</file>
+    <file alias="media-floppy-symbolic.svg">assets/icons/media-floppy-symbolic.svg</file>
+    <file alias="media-playback-start-symbolic.svg">assets/icons/media-playback-start-symbolic.svg</file>
+    <file alias="pan-down-symbolic.svg">assets/icons/pan-down-symbolic.svg</file>
+    <file alias="process-stop-symbolic.svg">assets/icons/process-stop-symbolic.svg</file>
+    <file alias="view-refresh-symbolic.svg">assets/icons/view-refresh-symbolic.svg</file>
+  </qresource>
+  <qresource prefix="/style">
+    <file alias="application.qss">assets/application.qss</file>
+  </qresource>
+  <qresource prefix="/app">
+    <file alias="greaseweazle.png">../img/greaseweazle_icon.png</file>
+  </qresource>
+</RCC>

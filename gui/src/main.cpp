@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2025-2026 Ivo Filot and contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+#include "mainwindow.h"
+
+#include <QApplication>
+#include <QIcon>
+#include <QStyleFactory>
+
+int main(int argc, char *argv[])
+{
+    QApplication application(argc, argv);
+    QCoreApplication::setOrganizationName(QStringLiteral("retrohacks.nl"));
+    QCoreApplication::setOrganizationDomain(QStringLiteral("retrohacks.nl"));
+    QCoreApplication::setApplicationName(QStringLiteral("GreaseGUI"));
+    QCoreApplication::setApplicationVersion(QStringLiteral("0.1.0"));
+
+    application.setStyle(QStyleFactory::create(QStringLiteral("Fusion")));
+    application.setWindowIcon(QIcon(QStringLiteral(":/app/greaseweazle.png")));
+
+    MainWindow window;
+    window.show();
+    return application.exec();
+}

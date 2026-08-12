@@ -1,0 +1,78 @@
+// SPDX-FileCopyrightText: 2025-2026 Ivo Filot and contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+#pragma once
+
+#include <QMainWindow>
+
+#include "nativerunner.h"
+
+class QCheckBox;
+class QComboBox;
+class QLineEdit;
+class QListWidget;
+class QLabel;
+class QPlainTextEdit;
+class QProgressBar;
+class QPushButton;
+class QSpinBox;
+class QStackedWidget;
+
+class MainWindow final : public QMainWindow
+{
+    Q_OBJECT
+
+public:
+    explicit MainWindow(QWidget *parent = nullptr);
+
+private:
+    QWidget *createHomePage();
+    QWidget *createReadPage();
+    QWidget *createWritePage();
+    QWidget *createToolsPage();
+    QWidget *createPage(const QString &title, const QString &subtitle, QWidget *content);
+    QWidget *createFilePicker(QLineEdit *&field, QPushButton *&button);
+    QComboBox *createFormatCombo();
+    void addNavigationItem(const QString &label, const QString &iconResource);
+    void chooseReadOutput();
+    void chooseWriteInput();
+    void startRead();
+    void startWrite();
+    void startErase();
+    void refreshDevice();
+    void setBusy(bool busy);
+    void appendLog(const QString &text);
+    void loadSettings();
+    void saveSettings();
+    void updateDriveSummary();
+    QString selectedFormat(const QComboBox *combo) const;
+    QString selectedDrive() const;
+    QString deviceOverride() const;
+
+    NativeRunner m_runner;
+    QListWidget *m_navigation = nullptr;
+    QStackedWidget *m_pages = nullptr;
+    QLabel *m_deviceStatus = nullptr;
+    QLabel *m_driveSummary = nullptr;
+    QLabel *m_activityLabel = nullptr;
+    QProgressBar *m_progress = nullptr;
+    QPlainTextEdit *m_log = nullptr;
+    QPushButton *m_cancelButton = nullptr;
+
+    QLineEdit *m_readFile = nullptr;
+    QComboBox *m_readFormat = nullptr;
+    QLineEdit *m_readTracks = nullptr;
+    QSpinBox *m_readRevolutions = nullptr;
+    QSpinBox *m_readRetries = nullptr;
+    QCheckBox *m_readNoClobber = nullptr;
+
+    QLineEdit *m_writeFile = nullptr;
+    QComboBox *m_writeFormat = nullptr;
+    QLineEdit *m_writeTracks = nullptr;
+    QSpinBox *m_writeRetries = nullptr;
+    QCheckBox *m_writePreErase = nullptr;
+    QCheckBox *m_writeVerify = nullptr;
+
+    QComboBox *m_drive = nullptr;
+    QList<QWidget *> m_actionWidgets;
+};

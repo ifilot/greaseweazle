@@ -1,0 +1,110 @@
+name: Qt GUI
+
+on:
+  push:
+    paths:
+      - "gui/**"
+      - "img/greaseweazle_icon.png"
+      - ".github/workflows/gui.yml"
+  pull_request:
+    paths:
+      - "gui/**"
+      - "img/greaseweazle_icon.png"
+      - ".github/workflows/gui.yml"
+  workflow_dispatch:
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Qt 6
+        run: sudo apt-get update && sudo apt-get install -y ninja-build qt6-base-dev qt6-svg-dev libqt6serialport6-dev
+      - name: Configure
+        run: cmake -S gui -B build-gui -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build-gui --parallel
+      - name: Test
+        run: ctest --test-dir build-gui --output-on-failure
+
+  macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Qt 6
+        run: brew install qt ninja
+      - name: Configure
+        run: cmake -S gui -B build-gui -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$(brew --prefix qt)"
+      - name: Build and test
+        run: cmake --build build-gui --parallel && ctest --test-dir build-gui --output-on-failure
+      - name: Deploy application bundle
+        run: "$(brew --prefix qt)/bin/macdeployqt" build-gui/GreaseGUI.app -always-overwrite
+      - name: Archive
+        run: ditto -c -k --sequesterRsrc --keepParent build-gui/GreaseGUI.app GreaseGUI-v0.1.0-macOS.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GreaseGUI-macOS
+          path: GreaseGUI-v0.1.0-macOS.zip
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          path-type: inherit
+          install: >-
+            mingw-w64-x86_64-cmake
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-ninja
+            mingw-w64-x86_64-qt6-base
+            mingw-w64-x86_64-qt6-svg
+            mingw-w64-x86_64-qt6-serialport
+            mingw-w64-x86_64-qt6-tools
+            mingw-w64-x86_64-nsis
+            p7zip
+      - name: Configure
+        run: cmake -S gui -B build-gui -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/mingw64
+      - name: Build and test
+        run: cmake --build build-gui --parallel && ctest --test-dir build-gui --output-on-failure
+      - name: Create portable ZIP and NSIS installer
+        run: |
+          BUILD_DIR=build-gui bash gui/packaging/package-windows.sh
+          7z t build-gui/GreaseGUI-v0.1.0-win64-setup.exe
+      - name: Smoke-test NSIS install, upgrade, and uninstall
+        shell: pwsh
+        run: |
+          $installer = (Resolve-Path "build-gui/GreaseGUI-v0.1.0-win64-setup.exe").Path
+          $smokeDirectory = Join-Path $env:RUNNER_TEMP "greasegui-installer-smoke-${{ github.run_id }}"
+
+          $install = Start-Process -FilePath $installer -Wait -PassThru `
+            -ArgumentList @("/S", "/D=$smokeDirectory")
+          if ($install.ExitCode -ne 0 -or
+              -not (Test-Path "$smokeDirectory/GreaseGUI.exe") -or
+              -not (Test-Path "$smokeDirectory/LICENSE.txt")) {
+            throw "Fresh GreaseGUI installation smoke test failed."
+          }
+
+          $upgrade = Start-Process -FilePath $installer -Wait -PassThru `
+            -ArgumentList @("/S", "/D=$smokeDirectory")
+          if ($upgrade.ExitCode -ne 0) {
+            throw "GreaseGUI in-place upgrade smoke test failed."
+          }
+
+          $uninstaller = Join-Path $smokeDirectory "Uninstall GreaseGUI.exe"
+          $uninstall = Start-Process -FilePath $uninstaller -Wait -PassThru `
+            -ArgumentList "/S"
+          if ($uninstall.ExitCode -ne 0 -or (Test-Path $smokeDirectory)) {
+            throw "GreaseGUI uninstaller smoke test failed."
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GreaseGUI-Windows
+          path: |
+            build-gui/GreaseGUI-v*-win64.zip
+            build-gui/GreaseGUI-v*-win64-setup.exe

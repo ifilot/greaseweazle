@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120">
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="3" stdDeviation="7" flood-color="#17222b" flood-opacity=".14"/>
+    </filter>
+    <style>
+      text { font-family: "DejaVu Sans", sans-serif; fill: #24323d; }
+      .theme { font-size: 25px; font-weight: 700; fill: #17222b; }
+      .tag { font-size: 15px; fill: #667681; }
+      .brand { font-size: 16px; font-weight: 700; fill: #17222b; }
+      .tiny { font-size: 11px; fill: #667681; }
+      .nav { font-size: 14px; }
+      .title { font-size: 25px; font-weight: 700; fill: #17222b; }
+      .body { font-size: 13px; fill: #667681; }
+      .button { font-size: 13px; font-weight: 700; fill: white; }
+      .field { font-size: 12px; fill: #465661; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1120" fill="#edf1f4"/>
+  <text x="40" y="50" font-size="32" font-weight="700" fill="#17222b">GreaseGUI icon-theme comparison</text>
+  <text x="40" y="80" font-size="16" fill="#667681">The same interface using real icons from four Linux desktop themes</text>
+
+  <!-- Adwaita -->
+  <g transform="translate(35 115)">
+    <rect width="750" height="455" rx="12" fill="#fff" filter="url(#shadow)"/>
+    <text class="theme" x="22" y="36">GNOME Adwaita</text>
+    <text class="tag" x="728" y="34" text-anchor="end">quiet · symbolic · familiar</text>
+    <path d="M0 52h750" stroke="#dce2e7"/>
+    <rect x="18" y="69" width="714" height="67" rx="7" fill="#f6f7f8"/>
+    <text class="brand" x="35" y="93">Interface</text>
+    <text class="tiny" x="35" y="116">USB · detected automatically</text>
+    <rect x="482" y="82" width="145" height="38" rx="6" fill="#fff" stroke="#bfc9d1"/>
+    <text class="field" x="495" y="106">PC cable · Drive A</text>
+    <rect x="638" y="82" width="77" height="38" rx="6" fill="#1d6fb8"/>
+    <image href="icon-themes/adwaita/refresh.png" x="648" y="91" width="20" height="20"/>
+    <text class="button" x="676" y="106">Connect</text>
+    <rect x="18" y="151" width="187" height="283" fill="#e9edf1"/>
+    <rect x="28" y="204" width="167" height="43" rx="6" fill="#fff"/>
+    <image href="icon-themes/adwaita/home.png" x="42" y="169" width="23" height="23"/><text class="nav" x="76" y="186">Home</text>
+    <image href="icon-themes/adwaita/read.png" x="42" y="214" width="23" height="23"/><text class="nav" x="76" y="232" fill="#1663a6" font-weight="700">Read a disk</text>
+    <image href="icon-themes/adwaita/write.png" x="42" y="260" width="23" height="23"/><text class="nav" x="76" y="278">Write a disk</text>
+    <image href="icon-themes/adwaita/tools.png" x="42" y="306" width="23" height="23"/><text class="nav" x="76" y="324">Disk tools</text>
+    <text class="title" x="235" y="190">Read a disk</text>
+    <text class="body" x="235" y="216">Create an image from the disk in the drive.</text>
+    <text class="tiny" x="235" y="252">SAVE IMAGE AS</text>
+    <rect x="235" y="264" width="465" height="37" rx="5" fill="#fff" stroke="#bfc9d1"/>
+    <text class="field" x="249" y="287">D:\Images\disk.img</text>
+    <text class="tiny" x="235" y="329">DISK FORMAT</text>
+    <rect x="235" y="340" width="465" height="37" rx="5" fill="#fff" stroke="#bfc9d1"/>
+    <text class="field" x="249" y="363">IBM PC 3.5″ HD — 1.44 MB</text>
+    <rect x="235" y="391" width="465" height="36" rx="6" fill="#1d6fb8"/>
+    <image href="icon-themes/adwaita/start.png" x="390" y="399" width="20" height="20"/>
+    <text class="button" x="418" y="414">Start reading disk</text>
+  </g>
+
+  <!-- Breeze -->
+  <g transform="translate(815 115)">
+    <rect width="750" height="455" rx="12" fill="#fff" filter="url(#shadow)"/>
+    <text class="theme" x="22" y="36">KDE Breeze</text>
+    <text class="tag" x="728" y="34" text-anchor="end">crisp · technical · Qt-native</text>
+    <path d="M0 52h750" stroke="#dce2e7"/>
+    <rect x="18" y="69" width="714" height="67" rx="7" fill="#f6f7f8"/>
+    <text class="brand" x="35" y="93">Interface</text><text class="tiny" x="35" y="116">USB · detected automatically</text>
+    <rect x="482" y="82" width="145" height="38" rx="6" fill="#fff" stroke="#bfc9d1"/><text class="field" x="495" y="106">PC cable · Drive A</text>
+    <rect x="638" y="82" width="77" height="38" rx="6" fill="#1d6fb8"/><image href="icon-themes/breeze/refresh.png" x="648" y="91" width="20" height="20"/><text class="button" x="676" y="106">Connect</text>
+    <rect x="18" y="151" width="187" height="283" fill="#e9edf1"/><rect x="28" y="204" width="167" height="43" rx="6" fill="#fff"/>
+    <image href="icon-themes/breeze/home.png" x="42" y="169" width="23" height="23"/><text class="nav" x="76" y="186">Home</text>
+    <image href="icon-themes/breeze/read.png" x="42" y="214" width="23" height="23"/><text class="nav" x="76" y="232" fill="#1663a6" font-weight="700">Read a disk</text>
+    <image href="icon-themes/breeze/write.png" x="42" y="260" width="23" height="23"/><text class="nav" x="76" y="278">Write a disk</text>
+    <image href="icon-themes/breeze/tools.png" x="42" y="306" width="23" height="23"/><text class="nav" x="76" y="324">Disk tools</text>
+    <text class="title" x="235" y="190">Read a disk</text><text class="body" x="235" y="216">Create an image from the disk in the drive.</text>
+    <text class="tiny" x="235" y="252">SAVE IMAGE AS</text><rect x="235" y="264" width="465" height="37" rx="5" fill="#fff" stroke="#bfc9d1"/><text class="field" x="249" y="287">D:\Images\disk.img</text>
+    <text class="tiny" x="235" y="329">DISK FORMAT</text><rect x="235" y="340" width="465" height="37" rx="5" fill="#fff" stroke="#bfc9d1"/><text class="field" x="249" y="363">IBM PC 3.5″ HD — 1.44 MB</text>
+    <rect x="235" y="391" width="465" height="36" rx="6" fill="#1d6fb8"/><image href="icon-themes/breeze/start.png" x="390" y="399" width="20" height="20"/><text class="button" x="418" y="414">Start reading disk</text>
+  </g>
+
+  <!-- elementary -->
+  <g transform="translate(35 615)">
+    <rect width="750" height="455" rx="12" fill="#fff" filter="url(#shadow)"/>
+    <text class="theme" x="22" y="36">elementary OS</text>
+    <text class="tag" x="728" y="34" text-anchor="end">soft · colorful · friendly</text>
+    <path d="M0 52h750" stroke="#dce2e7"/>
+    <rect x="18" y="69" width="714" height="67" rx="7" fill="#f6f7f8"/><text class="brand" x="35" y="93">Interface</text><text class="tiny" x="35" y="116">USB · detected automatically</text>
+    <rect x="482" y="82" width="145" height="38" rx="6" fill="#fff" stroke="#bfc9d1"/><text class="field" x="495" y="106">PC cable · Drive A</text>
+    <rect x="638" y="82" width="77" height="38" rx="6" fill="#1d6fb8"/><image href="icon-themes/elementary/refresh.png" x="648" y="91" width="20" height="20"/><text class="button" x="676" y="106">Connect</text>
+    <rect x="18" y="151" width="187" height="283" fill="#e9edf1"/><rect x="28" y="204" width="167" height="43" rx="6" fill="#fff"/>
+    <image href="icon-themes/elementary/home.png" x="42" y="169" width="23" height="23"/><text class="nav" x="76" y="186">Home</text>
+    <image href="icon-themes/elementary/read.png" x="42" y="214" width="23" height="23"/><text class="nav" x="76" y="232" fill="#1663a6" font-weight="700">Read a disk</text>
+    <image href="icon-themes/elementary/write.png" x="42" y="260" width="23" height="23"/><text class="nav" x="76" y="278">Write a disk</text>
+    <image href="icon-themes/elementary/tools.png" x="42" y="306" width="23" height="23"/><text class="nav" x="76" y="324">Disk tools</text>
+    <text class="title" x="235" y="190">Read a disk</text><text class="body" x="235" y="216">Create an image from the disk in the drive.</text>
+    <text class="tiny" x="235" y="252">SAVE IMAGE AS</text><rect x="235" y="264" width="465" height="37" rx="5" fill="#fff" stroke="#bfc9d1"/><text class="field" x="249" y="287">D:\Images\disk.img</text>
+    <text class="tiny" x="235" y="329">DISK FORMAT</text><rect x="235" y="340" width="465" height="37" rx="5" fill="#fff" stroke="#bfc9d1"/><text class="field" x="249" y="363">IBM PC 3.5″ HD — 1.44 MB</text>
+    <rect x="235" y="391" width="465" height="36" rx="6" fill="#1d6fb8"/><image href="icon-themes/elementary/start.png" x="390" y="399" width="20" height="20"/><text class="button" x="418" y="414">Start reading disk</text>
+  </g>
+
+  <!-- Papirus -->
+  <g transform="translate(815 615)">
+    <rect width="750" height="455" rx="12" fill="#fff" filter="url(#shadow)"/>
+    <text class="theme" x="22" y="36">Papirus</text>
+    <text class="tag" x="728" y="34" text-anchor="end">bold · colorful · distinctive</text>
+    <path d="M0 52h750" stroke="#dce2e7"/>
+    <rect x="18" y="69" width="714" height="67" rx="7" fill="#f6f7f8"/><text class="brand" x="35" y="93">Interface</text><text class="tiny" x="35" y="116">USB · detected automatically</text>
+    <rect x="482" y="82" width="145" height="38" rx="6" fill="#fff" stroke="#bfc9d1"/><text class="field" x="495" y="106">PC cable · Drive A</text>
+    <rect x="638" y="82" width="77" height="38" rx="6" fill="#1d6fb8"/><image href="icon-themes/papirus/refresh.png" x="648" y="91" width="20" height="20"/><text class="button" x="676" y="106">Connect</text>
+    <rect x="18" y="151" width="187" height="283" fill="#e9edf1"/><rect x="28" y="204" width="167" height="43" rx="6" fill="#fff"/>
+    <image href="icon-themes/papirus/home.png" x="42" y="169" width="23" height="23"/><text class="nav" x="76" y="186">Home</text>
+    <image href="icon-themes/papirus/read.png" x="42" y="214" width="23" height="23"/><text class="nav" x="76" y="232" fill="#1663a6" font-weight="700">Read a disk</text>
+    <image href="icon-themes/papirus/write.png" x="42" y="260" width="23" height="23"/><text class="nav" x="76" y="278">Write a disk</text>
+    <image href="icon-themes/papirus/tools.png" x="42" y="306" width="23" height="23"/><text class="nav" x="76" y="324">Disk tools</text>
+    <text class="title" x="235" y="190">Read a disk</text><text class="body" x="235" y="216">Create an image from the disk in the drive.</text>
+    <text class="tiny" x="235" y="252">SAVE IMAGE AS</text><rect x="235" y="264" width="465" height="37" rx="5" fill="#fff" stroke="#bfc9d1"/><text class="field" x="249" y="287">D:\Images\disk.img</text>
+    <text class="tiny" x="235" y="329">DISK FORMAT</text><rect x="235" y="340" width="465" height="37" rx="5" fill="#fff" stroke="#bfc9d1"/><text class="field" x="249" y="363">IBM PC 3.5″ HD — 1.44 MB</text>
+    <rect x="235" y="391" width="465" height="36" rx="6" fill="#1d6fb8"/><image href="icon-themes/papirus/start.png" x="390" y="399" width="20" height="20"/><text class="button" x="418" y="414">Start reading disk</text>
+  </g>
+</svg>
