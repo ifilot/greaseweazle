@@ -120,8 +120,21 @@ jobs:
           $uninstaller = Join-Path $smokeDirectory "Uninstall GreaseGUI.exe"
           $uninstall = Start-Process -FilePath $uninstaller -Wait -PassThru `
             -ArgumentList "/S"
-          if ($uninstall.ExitCode -ne 0 -or (Test-Path $smokeDirectory)) {
-            throw "GreaseGUI uninstaller smoke test failed."
+          if ($uninstall.ExitCode -ne 0) {
+            throw "GreaseGUI uninstaller exited with code $($uninstall.ExitCode)."
+          }
+
+          # NSIS completes removal from a temporary process. The process we
+          # started can exit just before that final asynchronous cleanup.
+          $cleanupDeadline = (Get-Date).AddSeconds(15)
+          while (((Test-Path "$smokeDirectory/GreaseGUI.exe") -or
+                  (Test-Path "$smokeDirectory/Qt6Core.dll")) -and
+                 (Get-Date) -lt $cleanupDeadline) {
+            Start-Sleep -Milliseconds 250
+          }
+          if ((Test-Path "$smokeDirectory/GreaseGUI.exe") -or
+              (Test-Path "$smokeDirectory/Qt6Core.dll")) {
+            throw "GreaseGUI uninstaller left application runtime files behind."
           }
       - uses: actions/upload-artifact@v4
         with:
