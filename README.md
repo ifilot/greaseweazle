@@ -29,6 +29,9 @@ track-range, retry, and verification controls.
 - Work with SCP raw flux, IBM MFM IMG/IMA, Atari ST, and Amiga ADF images.
 - Confirm destructive operations and protect existing image files.
 - Follow progress through a persistent, timestamped activity log.
+- On Windows, program or recover a blank AT32F403 through its ROM USB-DFU
+  bootloader from a dedicated, sequential recovery page with official firmware
+  download and byte-for-byte read-back verification.
 
 ## Hardware
 

@@ -21,7 +21,7 @@ permissions:
   contents: read
 
 env:
-  GUI_VERSION: "0.2.0"
+  GUI_VERSION: "0.3.0"
 
 jobs:
   linux:
@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Qt 6
-        run: sudo apt-get update && sudo apt-get install -y ninja-build qt6-base-dev qt6-svg-dev libqt6serialport6-dev
+        run: sudo apt-get update && sudo apt-get install -y ninja-build qt6-base-dev qt6-svg-dev libqt6serialport6-dev zlib1g-dev
       - name: Configure
         run: cmake -S gui -B build-gui -G Ninja -DCMAKE_BUILD_TYPE=Release
       - name: Build
@@ -79,6 +79,7 @@ jobs:
             mingw-w64-x86_64-qt6-svg
             mingw-w64-x86_64-qt6-serialport
             mingw-w64-x86_64-qt6-tools
+            mingw-w64-x86_64-zlib
             mingw-w64-x86_64-nsis
             p7zip
       - name: Configure

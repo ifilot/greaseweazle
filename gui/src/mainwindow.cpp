@@ -4,11 +4,13 @@
 #include "mainwindow.h"
 
 #include "aboutdialog.h"
+#include "firmwarerecoverypage.h"
 #include "selectionmenubutton.h"
 
 #include <QApplication>
 #include <QAction>
 #include <QCheckBox>
+#include <QCloseEvent>
 #include <QCoreApplication>
 #include <QDateTime>
 #include <QDir>
@@ -287,6 +289,10 @@ MainWindow::MainWindow(QWidget *parent)
     addNavigationItem(tr("Read a disk"), QStringLiteral(":/icons/document-save-symbolic.svg"));
     addNavigationItem(tr("Write a disk"), QStringLiteral(":/icons/document-open-symbolic.svg"));
     addNavigationItem(tr("Disk tools"), QStringLiteral(":/icons/media-floppy-symbolic.svg"));
+#ifdef Q_OS_WIN
+    addNavigationItem(tr("Flash"),
+                      QStringLiteral(":/icons/application-x-firmware-symbolic.svg"));
+#endif
     mainLayout->addWidget(m_navigation);
 
     m_pages = new QStackedWidget;
@@ -294,6 +300,9 @@ MainWindow::MainWindow(QWidget *parent)
     m_pages->addWidget(createReadPage());
     m_pages->addWidget(createWritePage());
     m_pages->addWidget(createToolsPage());
+#ifdef Q_OS_WIN
+    m_pages->addWidget(createFirmwareRecoveryPage());
+#endif
     mainLayout->addWidget(m_pages, 1);
     root->addWidget(mainArea, 1);
 
@@ -742,6 +751,31 @@ QWidget *MainWindow::createToolsPage()
     return createPage(tr("Disk tools"), tr("Inspect the interface or perform maintenance operations."), content);
 }
 
+QWidget *MainWindow::createFirmwareRecoveryPage()
+{
+    m_firmwareRecovery = new FirmwareRecoveryPage;
+    connect(m_firmwareRecovery, &FirmwareRecoveryPage::destructiveOperationChanged,
+            this, [this](bool active) {
+        m_recoveryBusy = active;
+        m_navigation->setEnabled(!active);
+        menuBar()->setEnabled(!active);
+        m_drive->setEnabled(!active);
+        for (QWidget *widget : m_actionWidgets)
+            widget->setEnabled(!active && !m_runner.isRunning());
+        if (active) {
+            m_activityLabel->setText(tr("Controller programming is active"));
+        } else if (!m_runner.isRunning()) {
+            m_activityLabel->setText(tr("Ready"));
+        }
+    });
+    connect(m_firmwareRecovery, &FirmwareRecoveryPage::finished,
+            this, [this] { m_navigation->setCurrentRow(0); });
+    return createPage(
+        tr("Program a fresh controller"),
+        tr("Install official Greaseweazle firmware on a blank AT32F403 using its Windows USB-DFU bootloader."),
+        m_firmwareRecovery);
+}
+
 void MainWindow::chooseReadOutput()
 {
     const QString path = QFileDialog::getSaveFileName(
@@ -868,11 +902,25 @@ void MainWindow::refreshDevice()
 void MainWindow::setBusy(bool busy)
 {
     for (QWidget *widget : m_actionWidgets)
-        widget->setEnabled(!busy);
+        widget->setEnabled(!busy && !m_recoveryBusy);
+    if (m_firmwareRecovery)
+        m_firmwareRecovery->setHostBusy(busy);
     m_progress->setRange(busy ? 0 : 0, busy ? 0 : 1);
     if (!busy)
         m_progress->setValue(0);
     m_cancelButton->setVisible(busy);
+}
+
+void MainWindow::closeEvent(QCloseEvent *event)
+{
+    if (m_recoveryBusy) {
+        QApplication::beep();
+        m_activityLabel->setText(
+            tr("Controller programming is active — keep USB connected and wait for verification"));
+        event->ignore();
+        return;
+    }
+    QMainWindow::closeEvent(event);
 }
 
 void MainWindow::appendLog(const QString &text)

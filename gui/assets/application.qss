@@ -104,6 +104,14 @@ QLabel[warning="true"] {
     border-radius: 7px;
     padding: 11px;
 }
+QLabel[success="true"] {
+    color: #18753c;
+    background: #e2f4e9;
+    border: 1px solid #afd8bd;
+    border-radius: 7px;
+    padding: 12px;
+    font-weight: 600;
+}
 
 #sectionSeparator {
     color: #d5dce2;
@@ -125,6 +133,11 @@ QPushButton:pressed, QToolButton:pressed { background: #e3e9ee; }
 QPushButton:disabled { color: #98a3aa; background: #eef1f3; border-color: #d9dfe3; }
 QPushButton[primary="true"] { color: white; background: #1d6fb8; border-color: #1d6fb8; font-weight: 650; }
 QPushButton[primary="true"]:hover { background: #175f9e; border-color: #175f9e; }
+QPushButton[primary="true"]:disabled {
+    color: #89959d;
+    background: #e4e8eb;
+    border-color: #d3d9de;
+}
 QPushButton[iconButton="true"], QToolButton[iconButton="true"] {
     color: white;
     background: #526878;
