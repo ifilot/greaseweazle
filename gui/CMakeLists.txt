@@ -25,6 +25,8 @@ add_library(gw_gui_core STATIC
     src/at32dfuflasher.h
     src/dfuseimage.cpp
     src/dfuseimage.h
+    src/disktestdata.cpp
+    src/disktestdata.h
     src/diskformats.cpp
     src/diskformats.h
     src/flux.h
@@ -51,11 +53,15 @@ qt_add_executable(greaseweazle-gui WIN32 MACOSX_BUNDLE
     src/appstyle.h
     src/firmwarerecoverypage.cpp
     src/firmwarerecoverypage.h
+    src/disktrackmapwidget.cpp
+    src/disktrackmapwidget.h
     src/main.cpp
     src/mainwindow.cpp
     src/mainwindow.h
     src/selectionmenubutton.cpp
     src/selectionmenubutton.h
+    src/testingpage.cpp
+    src/testingpage.h
     resources.qrc
 )
 if(WIN32)

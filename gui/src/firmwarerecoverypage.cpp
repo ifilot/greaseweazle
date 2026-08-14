@@ -63,25 +63,33 @@ FirmwareRecoveryPage::FirmwareRecoveryPage(QWidget *parent)
     m_steps = new QStackedWidget;
     m_steps->setObjectName(QStringLiteral("flashSteps"));
 
-    m_connectionPage = new QWidget;
-    auto *deviceLayout = new QVBoxLayout(m_connectionPage);
-    deviceLayout->setContentsMargins(2, 2, 2, 2);
-    deviceLayout->setSpacing(12);
-    auto *connectionStep = new QLabel(tr("Step 1 of 3"));
-    connectionStep->setProperty("muted", true);
-    deviceLayout->addWidget(connectionStep);
-    auto *connectionTitle = new QLabel(tr("Prepare and connect the controller"));
-    connectionTitle->setProperty("heroTitle", true);
-    deviceLayout->addWidget(connectionTitle);
-    deviceLayout->addWidget(wrappedLabel(tr(
+    m_preparationPage = new QWidget;
+    auto *preparationLayout = new QVBoxLayout(m_preparationPage);
+    preparationLayout->setContentsMargins(2, 2, 2, 2);
+    preparationLayout->setSpacing(12);
+    auto *preparationStep = new QLabel(tr("Step 1 of 4"));
+    preparationStep->setProperty("muted", true);
+    preparationLayout->addWidget(preparationStep);
+    auto *preparationTitle = new QLabel(tr("Prepare the controller"));
+    preparationTitle->setProperty("heroTitle", true);
+    preparationLayout->addWidget(preparationTitle);
+    auto *danger = wrappedLabel(tr(
+        "<b>Warning — firmware flashing is an advanced maintenance operation.</b><br>"
+        "You do not need this workflow for normal Greaseweazle use. Continue only when you intentionally "
+        "want to install, update, or recover the controller firmware.<br><br>"
+        "Flashing erases the installed firmware pages. Disconnecting USB during programming can leave the "
+        "controller without bootable firmware until recovery is completed. Bridging the wrong pins—especially "
+        "3V3 to GND or 5V—can electrically damage the board."));
+    danger->setProperty("danger", true);
+    preparationLayout->addWidget(danger);
+    preparationLayout->addWidget(wrappedLabel(tr(
         "With USB disconnected, disconnect the floppy drive and its external power. "
         "Bridge <b>DFU and 3V3</b> with one jumper, then reconnect only the Greaseweazle USB cable. "
-        "Never bridge 3V3 to GND and never use the 5V pin. Wait for Windows to detect the ROM bootloader, "
-        "then choose Next to perform a read-only connection check.")));
+        "Never bridge 3V3 to GND and never use the 5V pin. Wait a few seconds for Windows, then choose Next.")));
 
     auto *firmwareTitle = new QLabel(tr("Official firmware"));
     firmwareTitle->setProperty("sectionTitle", true);
-    deviceLayout->addWidget(firmwareTitle);
+    preparationLayout->addWidget(firmwareTitle);
     auto *firmwareRow = new QHBoxLayout;
     m_firmwareStatus = wrappedLabel(tr("Contacting GitHub for the latest stable release…"));
     m_firmwareStatus->setObjectName(QStringLiteral("firmwareStatus"));
@@ -91,7 +99,30 @@ FirmwareRecoveryPage::FirmwareRecoveryPage(QWidget *parent)
     m_downloadButton->setEnabled(false);
     m_downloadButton->setVisible(false);
     firmwareRow->addWidget(m_downloadButton);
-    deviceLayout->addLayout(firmwareRow);
+    preparationLayout->addLayout(firmwareRow);
+    preparationLayout->addStretch();
+    auto *preparationButtons = new QHBoxLayout;
+    preparationButtons->addStretch();
+    m_prepareNextButton = new QPushButton(tr("Next"));
+    m_prepareNextButton->setProperty("primary", true);
+    m_prepareNextButton->setMinimumHeight(38);
+    preparationButtons->addWidget(m_prepareNextButton);
+    preparationLayout->addLayout(preparationButtons);
+    m_steps->addWidget(m_preparationPage);
+
+    m_connectionPage = new QWidget;
+    auto *deviceLayout = new QVBoxLayout(m_connectionPage);
+    deviceLayout->setContentsMargins(2, 2, 2, 2);
+    deviceLayout->setSpacing(12);
+    auto *connectionStep = new QLabel(tr("Step 2 of 4"));
+    connectionStep->setProperty("muted", true);
+    deviceLayout->addWidget(connectionStep);
+    auto *connectionTitle = new QLabel(tr("Establish ROM bootloader contact"));
+    connectionTitle->setProperty("heroTitle", true);
+    deviceLayout->addWidget(connectionTitle);
+    deviceLayout->addWidget(wrappedLabel(tr(
+        "GreaseGUI will now look for <b>AT32 Bootloader DFU (2e3c:df11)</b> through WinUSB and perform "
+        "a read-only control-path check. No flash memory is changed during this step.")));
 
     auto *controllerTitle = new QLabel(tr("ROM bootloader connection"));
     controllerTitle->setProperty("sectionTitle", true);
@@ -100,13 +131,15 @@ FirmwareRecoveryPage::FirmwareRecoveryPage(QWidget *parent)
     m_deviceStatus->setObjectName(QStringLiteral("deviceStatus"));
     deviceLayout->addWidget(m_deviceStatus);
     m_deviceDetails = wrappedLabel(tr(
-        "Expected device: AT32 Bootloader DFU (2e3c:df11) using WinUSB. "
-        "No flash memory is changed during this step."));
+        "Choose Next to check the connected controller."));
     m_deviceDetails->setProperty("muted", true);
     deviceLayout->addWidget(m_deviceDetails);
     deviceLayout->addStretch();
 
     auto *connectionButtons = new QHBoxLayout;
+    m_connectionBackButton = new QPushButton(tr("Back"));
+    m_connectionBackButton->setMinimumHeight(38);
+    connectionButtons->addWidget(m_connectionBackButton);
     connectionButtons->addStretch();
     m_detectButton = new QPushButton(tr("Next: check connection"));
     m_detectButton->setObjectName(QStringLiteral("detectButton"));
@@ -120,7 +153,7 @@ FirmwareRecoveryPage::FirmwareRecoveryPage(QWidget *parent)
     auto *programmingLayout = new QVBoxLayout(m_programmingPage);
     programmingLayout->setContentsMargins(2, 2, 2, 2);
     programmingLayout->setSpacing(12);
-    auto *programmingStep = new QLabel(tr("Step 2 of 3"));
+    auto *programmingStep = new QLabel(tr("Step 3 of 4"));
     programmingStep->setProperty("muted", true);
     programmingLayout->addWidget(programmingStep);
     auto *programmingTitle = new QLabel(tr("Program and verify firmware"));
@@ -157,9 +190,9 @@ FirmwareRecoveryPage::FirmwareRecoveryPage(QWidget *parent)
     programmingLayout->addWidget(m_details, 1);
 
     auto *programmingButtons = new QHBoxLayout;
-    m_backButton = new QPushButton(tr("Back"));
-    m_backButton->setMinimumHeight(38);
-    programmingButtons->addWidget(m_backButton);
+    m_programmingBackButton = new QPushButton(tr("Back"));
+    m_programmingBackButton->setMinimumHeight(38);
+    programmingButtons->addWidget(m_programmingBackButton);
     programmingButtons->addStretch();
     m_flashButton = new QPushButton(tr("Next: flash and verify"));
     m_flashButton->setObjectName(QStringLiteral("flashButton"));
@@ -173,7 +206,7 @@ FirmwareRecoveryPage::FirmwareRecoveryPage(QWidget *parent)
     auto *completionLayout = new QVBoxLayout(m_completionPage);
     completionLayout->setContentsMargins(2, 2, 2, 2);
     completionLayout->setSpacing(14);
-    auto *completionStep = new QLabel(tr("Step 3 of 3"));
+    auto *completionStep = new QLabel(tr("Step 4 of 4"));
     completionStep->setProperty("muted", true);
     completionLayout->addWidget(completionStep);
     auto *completionTitle = new QLabel(tr("Programming complete"));
@@ -203,6 +236,8 @@ FirmwareRecoveryPage::FirmwareRecoveryPage(QWidget *parent)
 
     layout->addWidget(m_steps, 1);
 
+    connect(m_prepareNextButton, &QPushButton::clicked,
+            this, &FirmwareRecoveryPage::showConnectionStep);
     connect(m_detectButton, &QPushButton::clicked, this, [this] {
         if (m_deviceReady && m_firmwareReady)
             showProgrammingStep();
@@ -210,11 +245,14 @@ FirmwareRecoveryPage::FirmwareRecoveryPage(QWidget *parent)
             beginDeviceProbe();
     });
     connect(m_downloadButton, &QPushButton::clicked, this, &FirmwareRecoveryPage::downloadLatestRelease);
-    connect(m_backButton, &QPushButton::clicked, this, &FirmwareRecoveryPage::showConnectionStep);
+    connect(m_connectionBackButton, &QPushButton::clicked,
+            this, &FirmwareRecoveryPage::showPreparationStep);
+    connect(m_programmingBackButton, &QPushButton::clicked,
+            this, &FirmwareRecoveryPage::showConnectionStep);
     connect(m_flashButton, &QPushButton::clicked, this, &FirmwareRecoveryPage::startFlashing);
     connect(m_doneButton, &QPushButton::clicked, this, &FirmwareRecoveryPage::finished);
 
-    showConnectionStep();
+    showPreparationStep();
     QTimer::singleShot(0, this, &FirmwareRecoveryPage::downloadLatestRelease);
     updateControls();
 }
@@ -357,7 +395,7 @@ void FirmwareRecoveryPage::requestFinished()
             ? tr("Step 1 is complete. Continue to Step 2 when you are ready.")
             : tr("Firmware is ready. Complete Step 1 to establish contact with the controller."));
         updateControls();
-        if (m_deviceReady)
+        if (m_deviceReady && m_steps->currentWidget() == m_connectionPage)
             showProgrammingStep();
     } catch (const std::exception &error) {
         setFirmwareFailure(QString::fromUtf8(error.what()));
@@ -528,7 +566,7 @@ void FirmwareRecoveryPage::flashFinished()
                          .arg(error));
         QMessageBox::critical(
             this, tr("Programming failed"),
-            tr("This page will remain available and flashing can be retried after Step 1 passes again.\n\n"
+            tr("This page will remain available and flashing can be retried after Step 2 passes again.\n\n"
                "%1\n\nKeep the board in DFU mode. Do not attempt to boot until programming and verification succeed.")
                 .arg(error));
     }
@@ -548,6 +586,15 @@ void FirmwareRecoveryPage::setFirmwareFailure(const QString &message)
     m_progress->setVisible(false);
     m_downloadButton->setVisible(true);
     appendDetail(tr("FIRMWARE ERROR: %1").arg(message));
+    showPreparationStep();
+    updateControls();
+}
+
+void FirmwareRecoveryPage::showPreparationStep()
+{
+    if (m_flashing)
+        return;
+    m_steps->setCurrentWidget(m_preparationPage);
     updateControls();
 }
 
@@ -586,17 +633,23 @@ void FirmwareRecoveryPage::updateControls()
         && m_steps->currentWidget() == m_programmingPage;
     const bool canAdvanceFromConnection = m_deviceReady && m_firmwareReady
         && !probing && !m_hostBusy && !m_completed;
+    const bool firmwareCanContinue = m_firmwareReady || m_reply != nullptr;
+    m_prepareNextButton->setEnabled(firmwareCanContinue && !probing && !m_flashing
+                                    && !m_hostBusy && !m_completed
+                                    && m_steps->currentWidget() == m_preparationPage);
     m_flashButton->setEnabled(canFlash);
     m_flashButton->setDefault(canFlash);
-    m_backButton->setEnabled(!probing && !m_flashing && !m_hostBusy && !m_completed);
+    m_connectionBackButton->setEnabled(!probing && !m_flashing && !m_hostBusy && !m_completed);
+    m_programmingBackButton->setEnabled(!probing && !m_flashing && !m_hostBusy && !m_completed);
     m_detectButton->setEnabled((!m_deviceReady || canAdvanceFromConnection)
-                               && !probing && !m_flashing && !m_hostBusy && !m_completed);
+                               && !probing && !m_flashing && !m_hostBusy && !m_completed
+                               && m_steps->currentWidget() == m_connectionPage);
     m_detectButton->setText(probing ? tr("Checking contact…")
                                     : canAdvanceFromConnection ? tr("Next")
                                     : m_deviceReady ? tr("Waiting for firmware…")
                                                     : tr("Next: check connection"));
     m_downloadButton->setEnabled(!m_reply && !m_flashing && !m_hostBusy
-                                 && !m_completed && m_steps->currentWidget() == m_connectionPage);
+                                 && !m_completed && m_steps->currentWidget() == m_preparationPage);
     m_doneButton->setEnabled(m_completed && !m_hostBusy);
 }
 

@@ -4,8 +4,11 @@
 #include "mainwindow.h"
 
 #include "aboutdialog.h"
+#include "diskformats.h"
+#include "disktrackmapwidget.h"
 #include "firmwarerecoverypage.h"
 #include "selectionmenubutton.h"
+#include "testingpage.h"
 
 #include <QApplication>
 #include <QAction>
@@ -185,7 +188,7 @@ MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
 {
     setWindowTitle(tr("GreaseGUI — Greaseweazle Floppy Disk Toolbox"));
-    resize(1100, 820);
+    resize(1000, 1000);
     setMinimumWidth(880);
 
     QFile styleFile(QStringLiteral(":/style/application.qss"));
@@ -289,6 +292,7 @@ MainWindow::MainWindow(QWidget *parent)
     addNavigationItem(tr("Read a disk"), QStringLiteral(":/icons/document-save-symbolic.svg"));
     addNavigationItem(tr("Write a disk"), QStringLiteral(":/icons/document-open-symbolic.svg"));
     addNavigationItem(tr("Disk tools"), QStringLiteral(":/icons/media-floppy-symbolic.svg"));
+    addNavigationItem(tr("Testing"), QStringLiteral(":/icons/applications-science-symbolic.svg"));
 #ifdef Q_OS_WIN
     addNavigationItem(tr("Flash"),
                       QStringLiteral(":/icons/application-x-firmware-symbolic.svg"));
@@ -300,6 +304,7 @@ MainWindow::MainWindow(QWidget *parent)
     m_pages->addWidget(createReadPage());
     m_pages->addWidget(createWritePage());
     m_pages->addWidget(createToolsPage());
+    m_pages->addWidget(createTestingPage());
 #ifdef Q_OS_WIN
     m_pages->addWidget(createFirmwareRecoveryPage());
 #endif
@@ -376,8 +381,17 @@ MainWindow::MainWindow(QWidget *parent)
     connect(&m_runner, &NativeRunner::progressChanged, this, [this](int current, int total) {
         m_progress->setRange(0, total);
         m_progress->setValue(current);
+        if (m_diskOperation == DiskOperation::Read && m_readPreview)
+            m_readPreview->setProgress(current, total);
+        else if (m_diskOperation == DiskOperation::Write && m_writePreview)
+            m_writePreview->setProgress(current, total);
     });
     connect(&m_runner, &NativeRunner::finished, this, [this](bool success, const QString &error) {
+        if (m_diskOperation == DiskOperation::Read && m_readPreview)
+            m_readPreview->finish(success);
+        else if (m_diskOperation == DiskOperation::Write && m_writePreview)
+            m_writePreview->finish(success);
+        m_diskOperation = DiskOperation::None;
         setBusy(false);
         m_activityLabel->setText(success ? tr("Completed successfully")
                                          : tr("Operation stopped"));
@@ -636,7 +650,34 @@ QWidget *MainWindow::createReadPage()
     connect(start, &QPushButton::clicked, this, &MainWindow::startRead);
     m_actionWidgets << start;
     form->addRow(QString(), start);
-    return createPage(tr("Read a disk"), tr("Create an image file from the disk currently in the drive."), formWidget);
+
+    m_readPreview = new DiskTrackMapWidget(DiskTrackMapWidget::Phase::Read);
+    m_readPreview->setObjectName(QStringLiteral("readDiskTrackMap"));
+    connect(m_readFormat, &SelectionMenuButton::currentIndexChanged,
+            this, [this](int) { updateReadPreview(); });
+    connect(m_readFile, &QLineEdit::textChanged,
+            this, [this] { updateReadPreview(); });
+    connect(m_readTracks, &QLineEdit::textChanged,
+            m_readPreview, &DiskTrackMapWidget::setTrackSpec);
+
+    auto *page = new QWidget;
+    auto *pageLayout = new QHBoxLayout(page);
+    pageLayout->setContentsMargins(34, 26, 34, 24);
+    pageLayout->setSpacing(24);
+    auto *left = new QVBoxLayout;
+    left->setSpacing(8);
+    auto *title = new QLabel(tr("Read a disk"));
+    title->setProperty("pageTitle", true);
+    left->addWidget(title);
+    left->addWidget(mutedLabel(
+        tr("Create an image file from the disk currently in the drive.")));
+    left->addSpacing(12);
+    left->addWidget(formWidget);
+    left->addStretch();
+    pageLayout->addLayout(left, 1);
+    pageLayout->addWidget(m_readPreview);
+    updateReadPreview();
+    return page;
 }
 
 QWidget *MainWindow::createWritePage()
@@ -694,7 +735,39 @@ QWidget *MainWindow::createWritePage()
     connect(start, &QPushButton::clicked, this, &MainWindow::startWrite);
     m_actionWidgets << start;
     form->addRow(QString(), start);
-    return createPage(tr("Write a disk"), tr("Restore a disk image to physical media."), formWidget);
+
+    m_writePreview = new DiskTrackMapWidget(
+        m_writeVerify->isChecked() ? DiskTrackMapWidget::Phase::WriteVerify
+                                   : DiskTrackMapWidget::Phase::Write);
+    m_writePreview->setObjectName(QStringLiteral("writeDiskTrackMap"));
+    connect(m_writeFormat, &SelectionMenuButton::currentIndexChanged,
+            this, [this](int) { updateWritePreview(); });
+    connect(m_writeFile, &QLineEdit::textChanged,
+            this, [this] { updateWritePreview(); });
+    connect(m_writeTracks, &QLineEdit::textChanged,
+            m_writePreview, &DiskTrackMapWidget::setTrackSpec);
+    connect(m_writeVerify, &QCheckBox::toggled, this, [this](bool enabled) {
+        m_writePreview->setPhase(enabled ? DiskTrackMapWidget::Phase::WriteVerify
+                                         : DiskTrackMapWidget::Phase::Write);
+    });
+
+    auto *page = new QWidget;
+    auto *pageLayout = new QHBoxLayout(page);
+    pageLayout->setContentsMargins(34, 26, 34, 24);
+    pageLayout->setSpacing(24);
+    auto *left = new QVBoxLayout;
+    left->setSpacing(8);
+    auto *title = new QLabel(tr("Write a disk"));
+    title->setProperty("pageTitle", true);
+    left->addWidget(title);
+    left->addWidget(mutedLabel(tr("Restore a disk image to physical media.")));
+    left->addSpacing(12);
+    left->addWidget(formWidget);
+    left->addStretch();
+    pageLayout->addLayout(left, 1);
+    pageLayout->addWidget(m_writePreview);
+    updateWritePreview();
+    return page;
 }
 
 QWidget *MainWindow::createToolsPage()
@@ -757,11 +830,11 @@ QWidget *MainWindow::createFirmwareRecoveryPage()
     connect(m_firmwareRecovery, &FirmwareRecoveryPage::destructiveOperationChanged,
             this, [this](bool active) {
         m_recoveryBusy = active;
-        m_navigation->setEnabled(!active);
-        menuBar()->setEnabled(!active);
-        m_drive->setEnabled(!active);
+        m_navigation->setEnabled(!active && !m_testingBusy);
+        menuBar()->setEnabled(!active && !m_testingBusy);
+        m_drive->setEnabled(!active && !m_testingBusy);
         for (QWidget *widget : m_actionWidgets)
-            widget->setEnabled(!active && !m_runner.isRunning());
+            widget->setEnabled(!active && !m_testingBusy && !m_runner.isRunning());
         if (active) {
             m_activityLabel->setText(tr("Controller programming is active"));
         } else if (!m_runner.isRunning()) {
@@ -772,8 +845,31 @@ QWidget *MainWindow::createFirmwareRecoveryPage()
             this, [this] { m_navigation->setCurrentRow(0); });
     return createPage(
         tr("Program a fresh controller"),
-        tr("Install official Greaseweazle firmware on a blank AT32F403 using its Windows USB-DFU bootloader."),
+        tr("Install official Greaseweazle firmware on a blank AT32F403 through a guided Windows workflow."),
         m_firmwareRecovery);
+}
+
+QWidget *MainWindow::createTestingPage()
+{
+    m_testingPage = new TestingPage(
+        &m_runner,
+        [this] { return deviceOverride(); },
+        [this] { return selectedDrive(); },
+        [this] { return m_drive ? m_drive->currentText() : tr("the selected drive"); });
+    connect(m_testingPage, &TestingPage::operationActiveChanged,
+            this, [this](bool active) {
+        m_testingBusy = active;
+        m_navigation->setEnabled(!active && !m_recoveryBusy);
+        menuBar()->setEnabled(!active && !m_recoveryBusy);
+        m_drive->setEnabled(!active && !m_recoveryBusy);
+        for (QWidget *widget : m_actionWidgets)
+            widget->setEnabled(!active && !m_recoveryBusy && !m_runner.isRunning());
+        if (active)
+            m_activityLabel->setText(tr("Floppy drive test is active"));
+        else if (!m_runner.isRunning())
+            m_activityLabel->setText(tr("Ready"));
+    });
+    return m_testingPage;
 }
 
 void MainWindow::chooseReadOutput()
@@ -804,6 +900,48 @@ QString MainWindow::selectedFormat(const SelectionMenuButton *selector) const
     return value == QStringLiteral("__scp__") ? QStringLiteral("scp") : value;
 }
 
+void MainWindow::updateReadPreview()
+{
+    if (!m_readPreview || m_diskOperation == DiskOperation::Read)
+        return;
+    const QString format = selectedFormat(m_readFormat);
+    const QString output = m_readFile->text().trimmed();
+    if (format.isEmpty() && output.isEmpty()) {
+        m_readPreview->setUnresolved(tr(
+            "Select a format, or choose a distinctive .adf, .st, or .scp filename."));
+        return;
+    }
+    try {
+        m_readPreview->setGeometry(DiskFormats::geometry(format, output));
+        m_readPreview->setTrackSpec(m_readTracks->text());
+    } catch (const std::exception &) {
+        m_readPreview->setUnresolved(tr(
+            "Automatic cannot determine this disk layout before reading. Select the disk format."));
+    }
+}
+
+void MainWindow::updateWritePreview()
+{
+    if (!m_writePreview || m_diskOperation == DiskOperation::Write)
+        return;
+    const QString format = selectedFormat(m_writeFormat);
+    const QString input = m_writeFile->text().trimmed();
+    const QFileInfo fileInfo(input);
+    if (format.isEmpty() && input.isEmpty()) {
+        m_writePreview->setUnresolved(tr(
+            "Choose an image to detect its layout, or select the disk format."));
+        return;
+    }
+    try {
+        const qsizetype fileSize = fileInfo.isFile() ? fileInfo.size() : -1;
+        m_writePreview->setGeometry(DiskFormats::geometry(format, input, fileSize));
+        m_writePreview->setTrackSpec(m_writeTracks->text());
+    } catch (const std::exception &) {
+        m_writePreview->setUnresolved(tr(
+            "Automatic cannot determine this image layout. Select the disk format."));
+    }
+}
+
 QString MainWindow::selectedDrive() const
 {
     return m_drive ? m_drive->currentData().toString() : QStringLiteral("A");
@@ -822,6 +960,14 @@ void MainWindow::startRead()
         return;
     }
 
+    updateReadPreview();
+    if (!m_readPreview->isReady()) {
+        QMessageBox::information(
+            this, tr("Select a valid disk layout"),
+            tr("Select the disk format and check the track range before reading."));
+        return;
+    }
+
     QString format = selectedFormat(m_readFormat);
     NativeReadOptions options;
     options.port = deviceOverride();
@@ -833,6 +979,8 @@ void MainWindow::startRead()
     options.retries = m_readRetries->value();
     options.noClobber = m_readNoClobber->isChecked();
     saveSettings();
+    m_diskOperation = DiskOperation::Read;
+    m_readPreview->start();
     m_runner.readDisk(options);
 }
 
@@ -841,6 +989,14 @@ void MainWindow::startWrite()
     const QString input = m_writeFile->text().trimmed();
     if (input.isEmpty() || !QFileInfo(input).isFile()) {
         QMessageBox::information(this, tr("Choose a disk image"), tr("Choose an existing disk image to write."));
+        return;
+    }
+
+    updateWritePreview();
+    if (!m_writePreview->isReady()) {
+        QMessageBox::information(
+            this, tr("Select a valid disk layout"),
+            tr("Select the disk format and check the track range before writing."));
         return;
     }
 
@@ -868,6 +1024,8 @@ void MainWindow::startWrite()
     options.preErase = m_writePreErase->isChecked();
     options.verify = m_writeVerify->isChecked();
     saveSettings();
+    m_diskOperation = DiskOperation::Write;
+    m_writePreview->start();
     m_runner.writeDisk(options);
 }
 
@@ -901,10 +1059,13 @@ void MainWindow::refreshDevice()
 
 void MainWindow::setBusy(bool busy)
 {
+    m_navigation->setEnabled(!busy && !m_recoveryBusy && !m_testingBusy);
     for (QWidget *widget : m_actionWidgets)
-        widget->setEnabled(!busy && !m_recoveryBusy);
+        widget->setEnabled(!busy && !m_recoveryBusy && !m_testingBusy);
     if (m_firmwareRecovery)
         m_firmwareRecovery->setHostBusy(busy);
+    if (m_testingPage)
+        m_testingPage->setHostBusy(busy);
     m_progress->setRange(busy ? 0 : 0, busy ? 0 : 1);
     if (!busy)
         m_progress->setValue(0);
@@ -913,10 +1074,11 @@ void MainWindow::setBusy(bool busy)
 
 void MainWindow::closeEvent(QCloseEvent *event)
 {
-    if (m_recoveryBusy) {
+    if (m_recoveryBusy || m_testingBusy) {
         QApplication::beep();
-        m_activityLabel->setText(
-            tr("Controller programming is active — keep USB connected and wait for verification"));
+        m_activityLabel->setText(m_recoveryBusy
+            ? tr("Controller programming is active — keep USB connected and wait for verification")
+            : tr("Floppy drive testing is active — cancel the operation before closing"));
         event->ignore();
         return;
     }

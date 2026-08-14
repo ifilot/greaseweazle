@@ -237,6 +237,7 @@ DiskGeometry DiskFormats::geometry(const QString &format, const QString &fileNam
     if (id.isEmpty()) {
         if (extension == QStringLiteral("scp")) id = QStringLiteral("scp");
         else if (extension == QStringLiteral("adf")) id = QStringLiteral("amiga.amigados");
+        else if (extension == QStringLiteral("st")) id = QStringLiteral("atarist.720");
         else if (fileSize == 1474560) id = QStringLiteral("ibm.1440");
         else if (fileSize == 1228800) id = QStringLiteral("ibm.1200");
         else if (fileSize == 737280) id = QStringLiteral("ibm.720");

@@ -46,6 +46,9 @@ public:
     void readDisk(const NativeReadOptions &options);
     void writeDisk(const NativeWriteOptions &options);
     void eraseDisk(const QString &port, const QString &drive);
+    void eraseTestDisk(const QString &port, const QString &drive);
+    void writeTestDisk(const QString &port, const QString &drive, quint64 patternSeed);
+    void verifyTestDisk(const QString &port, const QString &drive, quint64 patternSeed);
     void cancel();
 
 signals:

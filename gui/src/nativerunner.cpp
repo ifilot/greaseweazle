@@ -3,6 +3,7 @@
 
 #include "nativerunner.h"
 
+#include "disktestdata.h"
 #include "diskformats.h"
 #include "greaseweazledevice.h"
 
@@ -253,6 +254,152 @@ void NativeRunner::eraseDisk(const QString &port, const QString &drive)
             }
         }
         progressFromWorker(total, total);
+    });
+}
+
+void NativeRunner::eraseTestDisk(const QString &port, const QString &drive)
+{
+    start(tr("Step 1 of 3 — blanking the 1.44 MB test disk…"), [this, port, drive] {
+        GreaseweazleDevice device([this](const QString &text) { logFromWorker(text); });
+        device.open(port);
+        const DriveSelection selection = GreaseweazleDevice::parseDrive(drive);
+        DriveGuard guard(device, selection);
+        device.seek(0, 0);
+        const quint32 ticks = DiskFormats::cueAtIndex(
+            device.readFlux(2, 3, &m_cancelled), 1).ticksPerRevolution();
+        const int total = DiskTestData::Cylinders * DiskTestData::Heads;
+        for (int cylinder = 0; cylinder < DiskTestData::Cylinders; ++cylinder) {
+            for (int head = 0; head < DiskTestData::Heads; ++head) {
+                if (m_cancelled.load())
+                    throw std::runtime_error("Operation cancelled");
+                const int current = cylinder * DiskTestData::Heads + head;
+                progressFromWorker(current, total);
+                logFromWorker(tr("Track %1.%2: erasing").arg(cylinder).arg(head));
+                device.seek(cylinder, head);
+                device.eraseTrack(quint32(ticks * 1.1));
+            }
+        }
+        progressFromWorker(total, total);
+        logFromWorker(tr("Blanked all 160 tracks used by a 1.44 MB disk."));
+    });
+}
+
+void NativeRunner::writeTestDisk(const QString &port, const QString &drive,
+                                 quint64 patternSeed)
+{
+    start(tr("Step 2 of 3 — writing the 1.44 MB test pattern…"),
+          [this, port, drive, patternSeed] {
+        const QByteArray image = DiskTestData::image1440(patternSeed);
+        const DiskGeometry geometry = DiskFormats::geometry(
+            QStringLiteral("ibm.1440"), QStringLiteral("GreaseGUI-test.img"), image.size());
+        const QVector<TrackAddress> tracks = DiskFormats::tracks(geometry, {});
+
+        GreaseweazleDevice device([this](const QString &text) { logFromWorker(text); });
+        device.open(port);
+        const DriveSelection selection = GreaseweazleDevice::parseDrive(drive);
+        DriveGuard guard(device, selection);
+        device.seek(0, 0);
+        const FluxTrack timing = DiskFormats::cueAtIndex(
+            device.readFlux(2, 3, &m_cancelled), 1);
+        const quint32 driveTicks = timing.ticksPerRevolution();
+        logFromWorker(tr("Measured drive speed: %1 RPM")
+                          .arg(60.0 * device.firmwareInfo().sampleFrequency / driveTicks, 0, 'f', 1));
+        logFromWorker(tr("Test pattern ID: %1")
+                          .arg(patternSeed, 16, 16, QLatin1Char('0')));
+        logFromWorker(tr("Test-data SHA-256: %1")
+                          .arg(QString::fromLatin1(DiskTestData::sha256(image))));
+
+        for (int index = 0; index < tracks.size(); ++index) {
+            if (m_cancelled.load())
+                throw std::runtime_error("Operation cancelled");
+            const TrackAddress address = tracks[index];
+            progressFromWorker(index, tracks.size());
+            device.seek(address.cylinder, address.head);
+            const int offset = (address.cylinder * geometry.heads + address.head)
+                * geometry.trackBytes();
+            const QByteArray expected = image.mid(offset, geometry.trackBytes());
+            const QByteArray bits = DiskFormats::encodeSectorTrack(
+                geometry, address.cylinder, address.head, expected,
+                device.firmwareInfo().sampleFrequency, driveTicks);
+            logFromWorker(tr("Track %1.%2: writing test data")
+                              .arg(address.cylinder).arg(address.head));
+            device.writeFlux(DiskFormats::bytesToFlux(bits, driveTicks),
+                             true, true, 3, &m_cancelled);
+        }
+        progressFromWorker(tracks.size(), tracks.size());
+        logFromWorker(tr("Wrote all %1 bytes of newly generated test data.").arg(image.size()));
+    });
+}
+
+void NativeRunner::verifyTestDisk(const QString &port, const QString &drive,
+                                  quint64 patternSeed)
+{
+    start(tr("Step 3 of 3 — reading and verifying the test disk…"),
+          [this, port, drive, patternSeed] {
+        const QByteArray expectedImage = DiskTestData::image1440(patternSeed);
+        const DiskGeometry geometry = DiskFormats::geometry(
+            QStringLiteral("ibm.1440"), QStringLiteral("GreaseGUI-test.img"), expectedImage.size());
+        const QVector<TrackAddress> tracks = DiskFormats::tracks(geometry, {});
+
+        GreaseweazleDevice device([this](const QString &text) { logFromWorker(text); });
+        device.open(port);
+        logFromWorker(tr("Verifying test pattern ID: %1")
+                          .arg(patternSeed, 16, 16, QLatin1Char('0')));
+        const DriveSelection selection = GreaseweazleDevice::parseDrive(drive);
+        DriveGuard guard(device, selection);
+
+        for (int index = 0; index < tracks.size(); ++index) {
+            if (m_cancelled.load())
+                throw std::runtime_error("Operation cancelled");
+            const TrackAddress address = tracks[index];
+            progressFromWorker(index, tracks.size());
+            device.seek(address.cylinder, address.head);
+            const int imageOffset = (address.cylinder * geometry.heads + address.head)
+                * geometry.trackBytes();
+            const QByteArray expected = expectedImage.mid(imageOffset, geometry.trackBytes());
+
+            QString lastError;
+            for (int attempt = 0; attempt <= 3; ++attempt) {
+                try {
+                    QString diagnostic;
+                    const QByteArray actual = DiskFormats::decodeSectorTrack(
+                        geometry, address.cylinder, address.head,
+                        device.readFlux(3, 3, &m_cancelled), &diagnostic);
+                    if (actual != expected) {
+                        int mismatch = 0;
+                        while (mismatch < actual.size() && mismatch < expected.size()
+                               && actual[mismatch] == expected[mismatch])
+                            ++mismatch;
+                        if (mismatch == std::min(actual.size(), expected.size())) {
+                            throw std::runtime_error(
+                                tr("Track %1.%2 decoded %3 bytes; expected %4")
+                                    .arg(address.cylinder).arg(address.head)
+                                    .arg(actual.size()).arg(expected.size()).toStdString());
+                        }
+                        const int sector = mismatch / DiskTestData::BytesPerSector + 1;
+                        throw std::runtime_error(
+                            tr("Track %1.%2 sector %3 differs at track byte %4")
+                                .arg(address.cylinder).arg(address.head)
+                                .arg(sector).arg(mismatch).toStdString());
+                    }
+                    logFromWorker(tr("Track %1.%2: verified — %3")
+                                      .arg(address.cylinder).arg(address.head).arg(diagnostic));
+                    lastError.clear();
+                    break;
+                } catch (const std::exception &error) {
+                    lastError = QString::fromUtf8(error.what());
+                    if (attempt < 3)
+                        logFromWorker(tr("%1; retrying track (%2/3)")
+                                          .arg(lastError).arg(attempt + 1));
+                }
+            }
+            if (!lastError.isEmpty())
+                throw std::runtime_error(lastError.toStdString());
+        }
+        progressFromWorker(tracks.size(), tracks.size());
+        logFromWorker(tr("PASS: all %1 test-data bytes were read and matched exactly. SHA-256: %2")
+                          .arg(expectedImage.size())
+                          .arg(QString::fromLatin1(DiskTestData::sha256(expectedImage))));
     });
 }
 

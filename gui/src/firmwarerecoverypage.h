@@ -45,6 +45,7 @@ private:
     void flashFinished();
     void appendDetail(const QString &text);
     void setFirmwareFailure(const QString &message);
+    void showPreparationStep();
     void showConnectionStep();
     void showProgrammingStep();
     void showCompletionStep();
@@ -69,6 +70,7 @@ private:
     bool m_completed = false;
 
     QStackedWidget *m_steps = nullptr;
+    QWidget *m_preparationPage = nullptr;
     QWidget *m_connectionPage = nullptr;
     QWidget *m_programmingPage = nullptr;
     QWidget *m_completionPage = nullptr;
@@ -79,9 +81,11 @@ private:
     QLabel *m_operationStatus = nullptr;
     QProgressBar *m_progress = nullptr;
     QPlainTextEdit *m_details = nullptr;
+    QPushButton *m_prepareNextButton = nullptr;
     QPushButton *m_detectButton = nullptr;
     QPushButton *m_downloadButton = nullptr;
-    QPushButton *m_backButton = nullptr;
+    QPushButton *m_connectionBackButton = nullptr;
+    QPushButton *m_programmingBackButton = nullptr;
     QPushButton *m_flashButton = nullptr;
     QPushButton *m_doneButton = nullptr;
 };

@@ -82,6 +82,15 @@ QLabel[headerFieldLabel="true"] {
 
 #navigation::item:hover { background: #dde4e9; }
 #navigation::item:selected { background: #ffffff; color: #1663a6; font-weight: 600; }
+#navigation:disabled { color: #98a3aa; }
+#navigation::item:disabled {
+    color: #98a3aa;
+    background: transparent;
+}
+#navigation::item:disabled:selected {
+    color: #7d8991;
+    background: #f2f4f6;
+}
 
 QLabel[pageTitle="true"] {
     color: #17222b;
@@ -103,6 +112,14 @@ QLabel[warning="true"] {
     border: 1px solid #f0d58a;
     border-radius: 7px;
     padding: 11px;
+}
+QLabel[danger="true"] {
+    color: #8f1526;
+    background: #fde8eb;
+    border: 1px solid #e5a0aa;
+    border-left: 5px solid #b3263a;
+    border-radius: 7px;
+    padding: 12px;
 }
 QLabel[success="true"] {
     color: #18753c;
