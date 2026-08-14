@@ -8,6 +8,7 @@
 #include "nativerunner.h"
 
 class QCheckBox;
+class QCloseEvent;
 class QLineEdit;
 class QListWidget;
 class QLabel;
@@ -17,7 +18,10 @@ class QPushButton;
 class QSpinBox;
 class QStackedWidget;
 class QToolButton;
+class FirmwareRecoveryPage;
+class DiskTrackMapWidget;
 class SelectionMenuButton;
+class TestingPage;
 
 class MainWindow final : public QMainWindow
 {
@@ -26,11 +30,16 @@ class MainWindow final : public QMainWindow
 public:
     explicit MainWindow(QWidget *parent = nullptr);
 
+protected:
+    void closeEvent(QCloseEvent *event) override;
+
 private:
     QWidget *createHomePage();
     QWidget *createReadPage();
     QWidget *createWritePage();
     QWidget *createToolsPage();
+    QWidget *createTestingPage();
+    QWidget *createFirmwareRecoveryPage();
     QWidget *createPage(const QString &title, const QString &subtitle, QWidget *content);
     QWidget *createFilePicker(QLineEdit *&field, QPushButton *&button);
     SelectionMenuButton *createFormatSelector();
@@ -49,6 +58,8 @@ private:
     void updateDriveSummary();
     void fitWindowToContents();
     void resetBundledImageSelection();
+    void updateReadPreview();
+    void updateWritePreview();
     QString selectedFormat(const SelectionMenuButton *selector) const;
     QString selectedDrive() const;
     QString deviceOverride() const;
@@ -62,6 +73,8 @@ private:
     QProgressBar *m_progress = nullptr;
     QPlainTextEdit *m_log = nullptr;
     QPushButton *m_cancelButton = nullptr;
+    FirmwareRecoveryPage *m_firmwareRecovery = nullptr;
+    TestingPage *m_testingPage = nullptr;
 
     QLineEdit *m_readFile = nullptr;
     SelectionMenuButton *m_readFormat = nullptr;
@@ -69,6 +82,7 @@ private:
     QSpinBox *m_readRevolutions = nullptr;
     QSpinBox *m_readRetries = nullptr;
     QCheckBox *m_readNoClobber = nullptr;
+    DiskTrackMapWidget *m_readPreview = nullptr;
 
     QLineEdit *m_writeFile = nullptr;
     QToolButton *m_bundledImages = nullptr;
@@ -77,7 +91,12 @@ private:
     QSpinBox *m_writeRetries = nullptr;
     QCheckBox *m_writePreErase = nullptr;
     QCheckBox *m_writeVerify = nullptr;
+    DiskTrackMapWidget *m_writePreview = nullptr;
 
     SelectionMenuButton *m_drive = nullptr;
     QList<QWidget *> m_actionWidgets;
+    bool m_recoveryBusy = false;
+    bool m_testingBusy = false;
+    enum class DiskOperation { None, Read, Write };
+    DiskOperation m_diskOperation = DiskOperation::None;
 };

@@ -10,7 +10,7 @@ if [[ ! -d "${build_dir_input}" ]]; then
   exit 1
 fi
 build_dir="$(cd "${build_dir_input}" && pwd)"
-gui_version="${GUI_VERSION:-0.2.0}"
+gui_version="${GUI_VERSION:-0.3.0}"
 stage_name="GreaseGUI-v${gui_version}"
 stage_dir="${build_dir}/package/${stage_name}"
 zip_output="${build_dir}/GreaseGUI-v${gui_version}-win64.zip"
@@ -86,7 +86,7 @@ else
 fi
 
 if [[ ! "${gui_version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-  echo "GUI_VERSION must be a semantic version such as 0.2.0." >&2
+  echo "GUI_VERSION must be a semantic version such as 0.3.0." >&2
   exit 1
 fi
 

@@ -57,3 +57,11 @@ upstream licenses; in particular, the GCC runtime libraries are distributed
 under GPLv3 with the GCC Runtime Library Exception.
 
 Source packages and build recipes: <https://packages.msys2.org/>
+
+## zlib
+
+GreaseGUI uses zlib to decompress the official firmware release ZIP and to
+validate its ZIP and DfuSe checksums. zlib is distributed under the zlib
+license and is deployed as a separate runtime library where required.
+
+Source and license: <https://zlib.net/>
