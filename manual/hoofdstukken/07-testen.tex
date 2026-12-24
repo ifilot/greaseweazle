@@ -1,0 +1,34 @@
+\section{De drive testen}
+\label{sec:testen}
+
+De test wist een diskette, schrijft er een willekeurig patroon op en leest alles
+terug. Zo weet u of de \apparaat, de kabel, de drive en de diskette samen goed
+werken. De test werkt alleen met een \textbf{3,5-inch-drive} en een
+\textbf{HD-diskette} (1,44\,MB).
+
+\begin{letop}
+Alles op de diskette gaat verloren. Gebruik een diskette die u kunt missen.
+\end{letop}
+
+\begin{stappen}
+  \item Controleer of de jumper WRITE ENABLE erop zit en steek een onbeveiligde
+        diskette in de drive.
+  \item Klik links op \knop{Testing} en daarna op \knop{Run complete test…}.
+        Bevestig met \knop{Run complete test}.
+  \item Laat de diskette zitten. De drie stappen volgen elkaar vanzelf op.
+  \item Lees het resultaat. Bij \scherm{TEST PASSED} zijn alle 1.474.560 bytes
+        goed teruggelezen (\cref{fig:test}).
+\end{stappen}
+
+\begin{figure}[h]
+\centering
+\begin{tcolorbox}[enhanced, colback=white, colframe=black, boxrule=0.5pt, arc=0pt,
+  boxsep=0pt, left=0pt, right=0pt, top=0pt, bottom=0pt, width=0.86\columnwidth]
+\includegraphics[width=\linewidth, trim=440px 330px 0 300px, clip]{img/scherm-testen}
+\end{tcolorbox}
+\caption{De test is geslaagd.}
+\label{fig:test}
+\end{figure}
+
+Mislukt de test, probeer dan eerst een andere diskette. Mislukt ook die, kijk dan
+in \cref{sec:problemen}.

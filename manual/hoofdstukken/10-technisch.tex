@@ -1,0 +1,41 @@
+\section{Technische gegevens}
+\label{sec:technisch}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\columnwidth}{@{}>{\bfseries\raggedright}p{23mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Printplaat   & \apparaat{} v\printplaat \\
+Processor    & AT32F403 \\
+Drive        & 34 pennen, pc- of Shugart-bus \\
+Aansluiting  & USB-C; seriële poort (USB CDC) \\
+USB-nummer   & \texttt{1209:4D69} \\
+Voeding      & 5\,V uit de USB-aansluiting, zekering van 1\,A \\
+Uitgang J5   & 5\,V; pen 1 is 5\,V, pen 2 en 3 GND, pen 4 niet aangesloten \\
+Bestanden    & IMG, IMA, ST, ADF en SCP \\
+Sporen       & 80 per kant (360\,KB: 40); SCP en wissen: 82 \\
+Programma    & \programma{} \gui, Windows (64-bits), macOS en Linux \\
+Firmware     & Greaseweazle, minstens 0.31 \\
+Behuizing    & 100 \texttimes{} 54 \texttimes{} 15\,mm, 3D-geprint, vier
+               M3-schroeven van 8\,mm \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Andere programma’s}
+De \apparaat{} werkt met de officiële firmware en dus ook met het programma
+\texttt{gw} van het oorspronkelijke project. Dat werkt vanaf de opdrachtregel en
+kent veel meer soorten diskettes.
+
+\subsection{Extra lampjes}
+Op J1 (PWR) en J2 (ACTY) kunt u zelf losse lampjes aansluiten, bijvoorbeeld voor
+een eigen behuizing. Er zitten geen pennen op.
+
+\subsection{Meer informatie}
+{\footnotesize\raggedright
+\begin{tabular}{@{}l@{\hspace{2mm}}l@{}}
+Dit project  & \webadres{github.com/ifilot/greaseweazle} \\
+Greaseweazle & \webadres{github.com/keirf/greaseweazle} \\
+Firmware     & \href{https://github.com/keirf/greaseweazle-firmware}{\texttt{github.com/keirf/}} \\
+             & \href{https://github.com/keirf/greaseweazle-firmware}{\texttt{\quad greaseweazle-firmware}} \\
+\end{tabular}\par}

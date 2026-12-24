@@ -1,0 +1,133 @@
+\section{Lezen en schrijven}
+\label{sec:gebruik}
+
+\begin{figure*}[t]
+\centering
+\begin{tekening}{97mm}{scherm-lezen}
+  \coordinate (hookup) at (0.345,0.882);
+  \coordinate (ready) at (0.985,0.945);
+  \coordinate (menu) at (0.02,0.76);
+  \coordinate (velden) at (0.255,0.60);
+  \coordinate (start) at (0.40,0.335);
+  \coordinate (sporen) at (0.90,0.62);
+  \coordinate (balk) at (0.985,0.128);
+  \coordinate (log) at (0.03,0.06);
+  \tekstlinks{0.93}{hookup}{\textbf{Floppy drive hookup}: hoe de drive is aangesloten (\cref{sec:hookup})}
+  \tekstlinks{0.73}{menu}{\textbf{De pagina's}: lezen, schrijven, wissen, testen en firmware}
+  \tekstlinks{0.50}{velden}{\textbf{De instellingen} van de gekozen pagina}
+  \tekstlinks{0.32}{start}{\textbf{Start}}
+  \tekstlinks{0.06}{log}{\textbf{Activity}: wat er per spoor gebeurt, en foutmeldingen}
+  \tekstrechts{0.93}{ready}{\textbf{Device ready}: verbinding met de \apparaat}
+  \tekstrechts{0.62}{sporen}{\textbf{De sporen} van beide kanten: grijs wacht nog, oranje is bezig, groen is klaar, rood is mislukt}
+  \tekstrechts{0.128}{balk}{\textbf{Voortgang}. Tijdens het werk staat hier ook \textbf{Cancel}}
+\end{tekening}
+\caption{Het venster van \programma{} \gui, nadat een diskette van 1,44\,MB
+zonder fouten is gelezen.}
+\label{fig:venster}
+\end{figure*}
+
+\subsection{Een diskette lezen}
+\label{sec:lezen}
+\begin{stappen}
+  \item Beveilig de diskette tegen schrijven (\cref{sec:beveiliging}) en steek
+        hem in de drive.
+  \item Klik links op \knop{Read a disk} en daarna op \knop{Browse…}. Kies een
+        map en typ een naam die eindigt op \bestand{.img}, \bestand{.st},
+        \bestand{.adf} of \bestand{.scp} (\cref{sec:formaten}).
+  \item Kies bij \veld{Disk format} de soort diskette. Bij \bestand{.img} is dat
+        \textbf{verplicht}: aan de naam ziet het programma de soort niet.
+  \item Klik op \knop{Start reading disk}. Een diskette van 1,44\,MB
+        duurt ongeveer drie minuten.
+  \item Wacht op \scherm{Operation completed successfully.}
+\end{stappen}
+
+De andere instellingen kunt u laten staan. \veld{Retries} is het aantal keer dat
+het programma een slecht spoor opnieuw probeert. \knop{Never overwrite an
+existing image} voorkomt dat u een bestaand bestand overschrijft.
+
+\subsection{De soorten diskettes}
+\label{sec:formaten}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xll@{}}
+\toprule
+\textbf{Diskette} & \textbf{Grootte} & \textbf{Bestand} \\
+\midrule
+IBM-pc 3,5 inch HD & 1,44\,MB & \bestand{.img}, \bestand{.ima} \\
+IBM-pc 3,5 inch DD & 720\,KB & \bestand{.img}, \bestand{.ima} \\
+IBM-pc 5,25 inch HD & 1,2\,MB & \bestand{.img}, \bestand{.ima} \\
+IBM-pc 5,25 inch DD & 360\,KB & \bestand{.img}, \bestand{.ima} \\
+Atari ST 3,5 inch DD & 720\,KB & \bestand{.st} \\
+Amiga 3,5 inch DD & 880\,KB & \bestand{.adf} \\
+alle andere & --- & \bestand{.scp} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Een \bestand{.scp}-bestand bevat niet de bestanden van de diskette, maar de
+magnetische signalen (\emph{flux}). Gebruik het voor diskettes van andere
+computers, voor diskettes met een kopieerbeveiliging en voor beschadigde
+diskettes. Het programma controleert zo'n bestand \textbf{niet} op fouten.
+
+Voor 360\,KB heeft u een drive met 40 sporen nodig. Een drive voor 1,2\,MB heeft
+er 80 en is hier niet geschikt voor.
+
+\subsection{Een beschadigde diskette}
+\label{sec:beschadigd}
+Lukt één spoor ook na alle pogingen niet, dan stopt het lezen en wordt er
+\textbf{geen} bestand bewaard. Maak de koppen van de drive schoon, zet
+\veld{Retries} hoger en probeer het opnieuw. Helpt dat niet, lees de diskette
+dan als \bestand{.scp}. U heeft dan in elk geval alles wat nog leesbaar is.
+
+\subsection{Een diskette schrijven}
+\label{sec:schrijven}
+
+\begin{figure}[h]
+\centering
+\begin{tcolorbox}[enhanced, colback=white, colframe=black, boxrule=0.5pt, arc=0pt,
+  boxsep=0pt, left=0pt, right=0pt, top=0pt, bottom=0pt, width=0.86\columnwidth]
+\includegraphics[width=\linewidth, trim=440px 330px 0 300px, clip]{img/scherm-schrijven}
+\end{tcolorbox}
+\caption{Klaar om schijf~1 van MS-DOS 6.22 uit de bibliotheek te schrijven.}
+\label{fig:schrijven}
+\end{figure}
+
+\begin{stappen}
+  \item Controleer of de jumper WRITE ENABLE erop zit
+        (\cref{sec:schrijfjumper}). Hef de beveiliging van de diskette op en
+        steek hem in de drive.
+  \item Klik links op \knop{Write a disk}.
+  \item Kies uw bestand met \knop{Browse…}, of kies bij \veld{Image library}
+        een diskette die bij het programma zit.
+  \item Controleer \veld{Disk format}. Bij \knop{Automatic} volgt de soort
+        uit de naam en de grootte van het bestand.
+  \item Laat \knop{Verify the disk after writing} aan staan. Het programma leest
+        dan elk spoor terug en vergelijkt het.
+  \item Klik op \knop{Write image to disk}, lees de vraag en klik op
+        \knop{Write disk}.
+\end{stappen}
+
+\begin{letop}
+Gebruik de juiste diskette: HD voor 1,44\,MB en 1,2\,MB, DD voor 720, 880 en
+360\,KB. Bij \bestand{.scp} controleert het programma het resultaat niet.
+\end{letop}
+
+Gebruikte u de diskette eerder in een andere drive of voor een ander formaat, zet
+dan ook \knop{Erase each track immediately before writing} aan.
+
+\subsection{Een diskette wissen}
+\label{sec:wissen}
+Klik op \knop{Disk tools}, dan op \knop{Erase disk…} en bevestig met
+\knop{Erase disk}. Alle sporen worden gewist. De diskette is daarna helemaal
+leeg, ook zonder formattering: formatteer hem of schrijf er een image op.
+
+Het programma controleert het wissen niet. Zit de jumper WRITE ENABLE er niet
+op, dan lijkt het wissen te lukken maar verandert er niets.
+
+\subsection{Een deel van een diskette}
+\label{sec:sporen}
+Bij \veld{Track range} kiest u de sporen (\texttt{c}) en de kanten (\texttt{h}).
+\texttt{c=0-39:h=0} is de eerste kant van spoor 0 tot en met 39. Laat het veld
+leeg voor de hele diskette. Bij lezen vult het programma de overgeslagen sporen
+met nullen, behalve bij \bestand{.scp}.

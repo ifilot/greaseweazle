@@ -1,0 +1,49 @@
+\section{Firmware installeren}
+\label{sec:firmware}
+
+De \emph{firmware} is het programma in de \apparaat. Voor gewoon gebruik hoeft u
+hier niets aan te doen. Dit hoofdstuk heeft u alleen nodig om een nieuwe
+printplaat klaar te maken, de firmware te vernieuwen of een \apparaat{} te
+herstellen die niet meer start.
+
+De versie ziet u met \knop{Disk tools}, \knop{Refresh information}, onder
+\veld{Activity}. \programma{} werkt met versie 0.31 en nieuwer. Installeren kan
+alleen in de Windows-versie van \programma, met een internetverbinding.
+
+\begin{center}
+\pennen{\jumperdfu}\\[1mm]
+{\small De jumper op \textbf{DFU} en \textbf{3V3}: de bovenste twee pennen, aan
+de kant van de flatkabel.}
+\end{center}
+
+\begin{letop}
+Verbind \textbf{alleen DFU en 3V3}. Een jumper tussen 3V3 en GND of 5V kan de
+printplaat beschadigen. Verplaats een jumper nooit terwijl de USB-kabel erin zit.
+\end{letop}
+
+\begin{stappen}
+  \item Trek de USB-kabel los. Maak ook de flatkabel en de stroom van de drive
+        los.
+  \item Zet een jumper op \textbf{DFU} en \textbf{3V3}. U kunt die van WRITE
+        ENABLE lenen.
+  \item Verbind de USB-kabel, wacht een paar tellen en klik in \programma{} op
+        \knop{Flash}. Het programma haalt zelf de nieuwste officiële firmware
+        op. Klik op \knop{Next} als er \scherm{Ready} staat.
+  \item Klik op \knop{Next: check connection}. Hierbij verandert er nog niets.
+  \item Klik op \knop{Next: flash and verify} en bevestig met \knop{Yes}.
+        \textbf{Laat de USB-kabel zitten} tot het programma klaar is.
+  \item Staat er \scherm{Programming complete}, trek dan de USB-kabel los. Haal
+        de jumper van DFU en 3V3 en zet hem terug op WRITE ENABLE.
+  \item Klik op \knop{Done}. Sluit de drive en de USB-kabel weer aan en klik op
+        \knop{Connect}.
+\end{stappen}
+
+Gaat het mis, laat de jumper dan zitten en probeer het opnieuw. Het deel van de
+processor dat de firmware ontvangt, blijft altijd intact.
+
+\begin{tip}[Geen WinUSB]
+Meldt het programma \scherm{no WinUSB interface is available}, dan mist Windows het
+juiste stuurprogramma. Installeer met het gratis programma Zadig
+(\webadres{zadig.akeo.ie}) het stuurprogramma \emph{WinUSB} voor \emph{AT32
+Bootloader DFU} (\texttt{2E3C:DF11}). Kies geen ander apparaat.
+\end{tip}

@@ -1,0 +1,71 @@
+\section{Problemen oplossen}
+\label{sec:problemen}
+
+De foutmelding staat onder in het venster, bij \veld{Activity}, achter
+\scherm{Operation failed}.
+
+\newcommand\probleem[1]{\needspace{4\baselineskip}\subsubsection*{#1}}
+
+{\raggedright
+\probleem{Het groene lampje brandt niet}
+Controleer de USB-kabel en of JP1 erop zit (\cref{sec:voeding}). Trek de
+stroomkabel van de drive los en probeer het opnieuw: een defecte of verkeerd
+aangesloten drive kan de zekering laten aanspreken.
+
+\probleem{\scherm{No Greaseweazle device was found}}
+De pc ziet de \apparaat{} niet. Probeer een andere USB-kabel: veel kabels laden
+alleen op. Controleer of er geen jumper op DFU en 3V3 zit. Klik daarna op
+\knop{Connect}. Helpt dat niet, installeer de firmware dan opnieuw
+(\cref{sec:firmware}).
+
+\probleem{\scherm{Cannot open COM…}}
+Een ander programma gebruikt de \apparaat. Sluit dat en klik op \knop{Connect}.
+
+\probleem{\scherm{Greaseweazle firmware 0.31 or newer is required}\textmd{,} \scherm{The device is in firmware-update mode}}
+Trek de USB-kabel los en steek hem er weer in. Blijft de melding, installeer dan
+de firmware (\cref{sec:firmware}).
+
+\probleem{\scherm{Track zero not found}}
+De drive reageert niet. Controleer de stroom van de drive, de flatkabel en de
+keuze bij \veld{Floppy drive hookup} (\cref{sec:hookup}).
+
+\probleem{\scherm{No index pulse}}
+De drive voelt geen draaiende diskette. Zit er een diskette in en is het klepje
+dicht? Controleer daarna hetzelfde als bij \scherm{Track zero not found}.
+
+\probleem{Het lampje van de drive brandt altijd}
+De flatkabel zit aan één kant verkeerd om (\cref{sec:aansluiten}).
+
+\probleem{\scherm{Disk is write protected}}
+Hef de beveiliging van de diskette op (\cref{sec:beveiliging}).
+
+\probleem{\scherm{only … of … sectors passed validation}}
+Een spoor is niet goed leesbaar. Controleer eerst of \veld{Disk format} klopt.
+Lees daarna \cref{sec:beschadigd}. Verschijnt de melding bij het
+\emph{schrijven}, zie dan de volgende.
+
+\probleem{\scherm{Track … failed verification}}
+Wat er op de diskette staat, is niet gelijk aan het bestand. Gaat het al mis bij
+\texttt{Track 0.0}, controleer dan of de jumper WRITE ENABLE erop zit. Probeer
+anders een andere diskette, of maak de koppen van de drive schoon.
+
+\probleem{\scherm{Image size is … bytes}}
+Het bestand past niet bij de gekozen soort. Kies een andere \veld{Disk format}.
+
+\probleem{\scherm{Select a valid disk layout}}
+Het programma weet niet welke soort diskette het is, of \veld{Track range} klopt
+niet. Kies de soort bij \veld{Disk format} en maak \veld{Track range} leeg.
+
+\probleem{\scherm{The output file already exists}}
+Kies een andere naam. Wilt u het oude bestand vervangen, zet dan \knop{Never
+overwrite an existing image} uit.
+
+\probleem{\scherm{No AT32 ROM DFU device detected}}
+Bij het installeren van firmware: trek de USB-kabel los, controleer of de jumper op
+DFU en 3V3 zit, en verbind opnieuw (\cref{sec:firmware}).
+\par}
+
+\begin{tip}[Een probleem melden]
+Selecteer de tekst onder \veld{Activity}, kopieer hem met \toets{Ctrl}+\toets{C}
+en stuur hem mee.
+\end{tip}

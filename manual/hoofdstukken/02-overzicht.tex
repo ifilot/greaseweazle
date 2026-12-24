@@ -1,0 +1,112 @@
+\section{Overzicht}
+\label{sec:overzicht}
+
+\subsection{De aansluitingen}
+
+\begin{figure}[h]
+\centering
+\begin{tekening}{0.88\columnwidth}{renders/voorkant}
+  \aanwijzing{usb}{1}{(0.93,0.08)}
+  \aanwijzing{pwr}{2}{(0.66,0.05)}
+  \aanwijzing{pins}{3}{(0.47,1.02)}
+  \aanwijzing{jp1}{4}{(0.62,1.08)}
+  \aanwijzing{pin1}{5}{(0.03,0.86)}
+\end{tekening}
+
+\vspace{2mm}
+\begin{tekening}{0.88\columnwidth}{renders/achterkant}
+  \aanwijzing{flat}{6}{(0.88,0.12)}
+  \aanwijzing{power}{7}{(0.50,0.02)}
+\end{tekening}
+\caption{Boven de kant met de USB-aansluiting, onder de kant voor de drive.}
+\label{fig:apparaat}
+\end{figure}
+
+\begin{legenda}
+  \item[1] \textbf{USB-C-aansluiting}: gegevens en stroom.
+  \item[2] \textbf{Lampjes}: PWR het dichtst bij de rand, ACT erachter.
+  \item[3] \textbf{Pennen (J4)}, met de jumper WRITE ENABLE
+           (\cref{sec:schrijfjumper}).
+  \item[4] \textbf{Jumper JP1}: stroom uit USB (\cref{sec:voeding}).
+  \item[5] \textbf{Driehoekje}: de kant van pen~1 van de flatkabel.
+  \item[6] \textbf{Flatkabel} naar de drive, 34 pennen (J3).
+  \item[7] \textbf{Stroom voor de drive}, 5\,V (J5).
+\end{legenda}
+
+\subsection{De lampjes}
+\label{sec:lampjes}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\columnwidth}{@{}c@{\hspace{3mm}}>{\bfseries}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+& \textbf{Lampje} & \textbf{Betekenis} \\
+\midrule
+\lampje{1} & PWR, groen & de \apparaat{} krijgt stroom \\
+\lampje{1} & ACT, rood & de \apparaat{} gebruikt de drive. Laat de
+  diskette zitten en de kabels vast \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{De jumper WRITE ENABLE}
+\label{sec:schrijfjumper}
+
+\begin{center}
+\begin{minipage}[c]{34mm}\centering
+\pennen{\jumperschrijven}\\[1mm]{\small schrijven kan}
+\end{minipage}\hspace{4mm}%
+\begin{minipage}[c]{34mm}\centering
+\pennen{}\\[1mm]{\small alleen lezen}
+\end{minipage}
+\end{center}
+
+Een \emph{jumper} is een klein kapje dat twee pennen verbindt. Zonder de jumper
+op \textbf{WRITE ENABLE} komt het schrijfsignaal niet bij de drive aan. De
+\apparaat{} kan een diskette dan niet beschrijven of wissen. \textbf{Haal de
+jumper weg als u waardevolle diskettes leest.} De tekening toont de pennen van
+boven, met de flatkabel boven.
+
+\begin{letop}
+Trek eerst de USB-kabel los. Zet de jumper precies op de twee pennen van WRITE
+ENABLE: er vlak onder zit 5\,V.
+\end{letop}
+
+\subsection{De printplaat en de behuizing}
+\label{sec:printplaat}
+
+\begin{figure*}[t]
+\centering
+\begin{tekening}{88mm}{renders/pcb-boven}
+  \tekstlinks{0.90}{J3}{\textbf{J3} · flatkabel\\naar de drive}
+  \tekstlinks{0.62}{U3,U4}{\textbf{U3, U4} · 74LS07\\sturen de signalen naar de drive}
+  \tekstlinks{0.34}{U1}{\textbf{U1} · AT32F403\\processor met de firmware}
+  \tekstlinks{0.09}{D2,D1}{\textbf{D2, D1} · lampjes\\ACT en PWR}
+  \tekstrechts{0.95}{J5}{\textbf{J5} · stroom voor de drive\\pen 1 (links) is 5\,V}
+  \tekstrechts{0.75}{JP1}{\textbf{JP1} · USB 5V ENABLE\\verbindt de 5\,V van USB}
+  \tekstrechts{0.55}{F1}{\textbf{F1} · zekering, 1\,A\\herstelt zichzelf}
+  \tekstrechts{0.37}{J4}{\textbf{J4} · pennen\\WRITE ENABLE en DFU}
+  \tekstrechts{0.09}{USB1}{\textbf{USB1} · USB-C}
+\end{tekening}
+\caption{De printplaat, met de flatkabel boven en de USB-aansluiting onder.}
+\label{fig:pcb}
+\end{figure*}
+
+\begin{figure}[h]
+\centering
+\begin{tekening}{0.64\columnwidth}{renders/opengewerkt}
+  \aanwijzing{lid}{1}{(1.06,0.93)}
+  \aanwijzing{board}{2}{(1.06,0.64)}
+  \aanwijzing{base}{3}{(1.06,0.34)}
+  \aanwijzing{screw}{4}{(0.04,0.09)}
+\end{tekening}
+\caption{Deksel \legendanummer{1}, printplaat \legendanummer{2}, bodem
+\legendanummer{3} en vier schroeven \legendanummer{4}.}
+\label{fig:behuizing}
+\end{figure}
+
+U bereikt alle aansluitingen en beide jumpers zonder de behuizing te openen.
+Moet dat toch, trek dan alle kabels los en draai aan de onderkant de vier
+schroeven los (\cref{fig:behuizing}). Ze gaan rechtstreeks in het kunststof van
+het deksel: draai ze bij het sluiten met de hand vast, kruislings en niet te
+strak. Gebruik alleen M3-schroeven van 8\,mm.

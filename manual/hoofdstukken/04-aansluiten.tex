@@ -1,0 +1,76 @@
+\section{De drive aansluiten}
+\label{sec:aansluiten}
+
+\subsection{De flatkabel}
+
+\begin{figure}[h]
+\centering
+\pckabel
+\caption{Een flatkabel uit een pc. Het uiteinde zonder draaiing gaat in de
+\apparaat.}
+\label{fig:kabel}
+\end{figure}
+
+\begin{stappen}
+  \item Trek de USB-kabel los.
+  \item Steek het uiteinde \textbf{zonder draaiing} in de \apparaat. De
+        \textbf{gekleurde ader} zit aan de kant van het
+        \textbf{driehoekje} op het deksel.
+  \item Steek een andere stekker in de drive, met de gekleurde ader aan de kant
+        van pen~1. Vaak staat er bij de drive een 1 of 2 op de printplaat.
+\end{stappen}
+
+De stekker met een nokje past maar op één manier in de \apparaat. Een
+stekker zonder nokje past ook verkeerd om: let dan extra op de gekleurde ader.
+
+\subsection{Welke drive kiest u in het programma?}
+\label{sec:hookup}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{37mm}@{}}
+\toprule
+\textbf{Zo zit de drive} & \textbf{Floppy drive hookup} \\
+\midrule
+pc-drive, stekker \emph{na} de draaiing & \knop{PC cable --- Drive A} \\
+pc-drive, stekker \emph{vóór} de draaiing, of aan een rechte kabel &
+  \knop{PC cable --- Drive B} \\
+drive van een andere computer, rechte kabel, ingesteld als DS0, DS1 of DS2 &
+  \knop{Shugart bus --- drive 0}, \knop{1} of \knop{2} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+De meeste pc-drives staan vast ingesteld op DS1. Veel drives van andere
+computers, zoals de Amiga en de Atari ST, staan op DS0. Bij oudere drives kiest
+u het nummer met een jumper of schakelaar op de drive zelf; soms telt de fabrikant
+vanaf 1.
+
+\subsection{Stroom voor de drive}
+\label{sec:voeding}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xll@{}}
+\toprule
+\textbf{Drive} & \textbf{J5} & \textbf{JP1} \\
+\midrule
+\textbf{3,5 inch}, alleen 5\,V: stroom uit de \apparaat & kabel naar de drive & erop \\
+\textbf{5,25 inch}, of een andere drive die 12\,V nodig heeft: aparte voeding
+  & leeg & erop \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Op het etiket van de drive staat welke spanningen hij nodig heeft. J5 levert
+alleen \textbf{5\,V}, uit de USB-aansluiting van de pc. Sluit de pc dus
+rechtstreeks aan, of via een USB-hub met een eigen voeding.
+
+\begin{letop}
+Verbind J5 \textbf{nooit} met een aparte voeding zolang JP1 erop zit. Dan komt
+die spanning op de USB-aansluiting van uw pc. Controleer ook of pen~1 van J5
+(5\,V, naast de flatkabel) bij de 5\,V van de drive uitkomt.
+\end{letop}
+
+Zonder JP1 krijgt de \apparaat{} geen stroom uit USB. Haal JP1 alleen weg als u
+de \apparaat{} zelf via J5 van 5\,V voorziet.
