@@ -4,8 +4,8 @@
 
     python3 render.py [view ...] [--samples N] [--px-per-mm N] [--debug]
 
-Reads ../enclosure/rev2/assembled.blend: the case, the populated board and the
-screws of the Greaseweazle-EZ. Works in build/render-work/.
+Reads ../enclosure/rev3/assembled.blend: the case, the populated board, the
+screws and the nuts of the Greaseweazle-EZ. Works in build/render-work/.
 
 Set BLENDER to override the program. By default render.py uses the newest
 Windows installation, else `blender` on the PATH. The assembly needs Blender
@@ -30,29 +30,29 @@ MANUAL = HERE.parent
 REPO = MANUAL.parent
 WORK = MANUAL / "build" / "render-work"
 OUTPUT = MANUAL / "img" / "renders"
-ASSEMBLY = REPO / "enclosure" / "rev2" / "assembled.blend"
+ASSEMBLY = REPO / "enclosure" / "rev3" / "assembled.blend"
 
 # --------------------------------------------------------------------------
 # Positions in the frame of the assembly (mm), see scene.py: +X to the right,
-# +Y to the back (flat cable), Z 13 the top of the case. Taken from
-# ../enclosure/rev2/enclosure.scad, which has Y the other way round.
+# +Y to the back (flat cable), Z 14 the top of the case. Taken from
+# ../enclosure/rev3/enclosure.scad, which uses the same frame.
 # --------------------------------------------------------------------------
-LID = 13.0
+LID = 14.0
 TOP = (0.0, 0.0, 1.0)
 BACK = (0.0, 1.0, 0.0)
 FRONT = (-0.42, -1.0, 1.05)
 REAR = (0.42, 1.0, 0.95)
 CLOSED = ["bottom", "top", "pcb"]
 SPOTS = {
-    "usb": {"world": (35.4, -26.1, 6.0)},
+    "usb": {"world": (35.4, -25.5, 6.2)},
     "act": {"world": (-1.4, -16.0, LID)},
     "pwr": {"world": (-1.4, -18.6, LID)},
     "pins": {"world": (5.7, -4.1, LID)},
     "jp1": {"world": (28.8, 6.8, LID)},
-    "pin1": {"world": (-30.0, 15.0, LID)},
+    "pin1": {"world": (-33.4, 18.5, LID)},
     "vents": {"world": (-16.1, -11.7, LID)},
-    "flat": {"world": (-22.0, 27.6, 8.0)},
-    "power": {"world": (28.9, 27.0, 7.0)},
+    "flat": {"world": (-22.0, 28.3, 9.0)},
+    "power": {"world": (28.9, 28.0, 8.0)},
     "idc": {"world": (-18.0, 21.0, LID)},
 }
 
@@ -64,12 +64,15 @@ VIEWS = [
     {"name": "achterkant", "groups": CLOSED, "direction": REAR, "print_mm": 74,
      "anchors": {k: SPOTS[k] for k in ("flat", "power", "pin1", "jp1")}},
     {"name": "pcb-boven", "groups": ["pcb"], "direction": TOP, "up": BACK, "print_mm": 92,
-     "anchors": {r: {"ref": r} for r in ("U1", "U2", "U3", "U4", "J3", "J4", "J5", "JP1", "D1",
-                                         "D2", "USB1", "F1", "U5", "Y1")}},
-    {"name": "opengewerkt", "groups": CLOSED + ["screws"], "direction": FRONT, "print_mm": 74,
-     "place": {"top": {"at": [0, 0, 78]}, "pcb": {"at": [0, 0, 36]}, "screws": {"at": [0, 0, -26]}},
-     "anchors": {"lid": {"world": (38.0, -10.0, LID + 78)}, "board": {"world": (44.0, 0.0, 39.6)},
-                 "base": {"world": (48.5, -26.0, 4.0)}, "screw": {"world": (-42.1, -19.9, -26.0)}}},
+     "anchors": {**{r: {"ref": r} for r in ("U1", "U2", "U3", "U4", "J3", "J4", "JP1", "D1", "D2",
+                                            "USB1", "F1", "U5", "Y1")},
+                 "J5": {"world": (29.1, 20.0, 9.0)}}},
+    {"name": "opengewerkt", "groups": CLOSED + ["screws", "nuts"], "direction": FRONT, "print_mm": 74,
+     "place": {"top": {"at": [0, 0, 78]}, "pcb": {"at": [0, 0, 36]}, "screws": {"at": [0, 0, -26]},
+               "nuts": {"at": [0, 0, 62]}},
+     "anchors": {"lid": {"world": (46.0, -10.0, LID + 78)}, "board": {"world": (44.0, 0.0, 40.6)},
+                 "base": {"world": (57.0, -25.5, 4.0)}, "screw": {"world": (-50.8, -20.9, -20.0)},
+                 "nut": {"world": (-50.8, -20.9, 71.6)}}},
 ]
 
 # The halves touch at the seam: a hair of space makes Freestyle draw it whole.

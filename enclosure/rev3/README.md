@@ -29,4 +29,6 @@ A redesign of revision 2, which could close crooked and pull its screws sideways
 5. Close the lid **by hand**. The seam must close without screws. If it does not, find the obstruction first.
 6. Tighten the four screws in diagonal pairs until they are snug.
 
+`assembled.blend` holds the case with the populated board, screws and nuts; the drawings in the manual are made from it.
+
 The dimensions under *Fit* in `enclosure.scad` can be changed in the OpenSCAD Customizer. The design was checked against the board model and sliced in PrusaSlicer. It has not been printed yet.

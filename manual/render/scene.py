@@ -8,8 +8,8 @@ Run by render.py, never directly:
 
 Frame
 -----
-The frame of ../../enclosure/rev2/assembled.blend, in mm: +X to the right (USB),
-+Y to the back (flat cable), Z -2 the underside of the case and Z 13 its top.
+The frame of ../../enclosure/rev3/assembled.blend, in mm: +X to the right (USB),
++Y to the back (flat cable), Z -2 the underside of the case and Z 14 its top.
 Blender uses this frame directly (1 unit = 1 mm).
 """
 import json
@@ -27,10 +27,10 @@ CFG = json.load(open(sys.argv[sys.argv.index("--") + 1], encoding="utf-8"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import props  # noqa: E402
 
-# The assembly of ../../enclosure/rev2 is drawn at 1 unit = 1 cm.
+# The assembly of ../../enclosure/rev3 is drawn at 1 unit = 1 cm.
 SCALE = Matrix.Scale(10.0, 4)
 REFERENCE = re.compile(r"^[A-Z]+[0-9]+$")   # KiCad reference designators: U3, D1, ...
-GROUPS = ("bottom", "top", "pcb", "screws", "drive", "laptop")
+GROUPS = ("bottom", "top", "pcb", "screws", "nuts", "drive", "laptop")
 
 # --------------------------------------------------------------------------
 # materials
@@ -139,6 +139,8 @@ def group_of(obj):
         return obj.name
     if any(node.name in ("J1", "J2") for node in (obj, obj.parent) if node):
         return None                 # headers for extra LEDs, not fitted on the board
+    if obj.name.startswith("nut"):
+        return "nuts"
     return "screws" if obj.name.startswith("button") else "pcb"
 
 
@@ -167,7 +169,7 @@ def load_assembly():
         if node is not None:
             refs.setdefault(node.name.split(" ")[0], []).append(obj)
         if name != "pcb":
-            paint(obj, 1.0 if name != "screws" else 0.85)
+            paint(obj, 1.0 if name in ("bottom", "top") else 0.85)
             continue
         board = node is None and obj.name.startswith("=>")
         flat = board and max(v.co.z for v in obj.data.vertices) - min(

@@ -51,6 +51,33 @@ Compatible Greaseweazle firmware is maintained by the original project. Refer
 to the [official firmware repository](https://github.com/keirf/greaseweazle-firmware)
 for firmware images and flashing instructions.
 
+### Enclosure
+
+[Revision 3](enclosure/rev3/README.md) is a 3D-printable case for this board.
+It measures 115.7 × 54.5 × 16 mm, prints without supports and closes with four
+M3 × 8 mm button-head screws and four M3 nuts.
+
+![Exploded view of the enclosure](enclosure/rev3/exploded.png)
+
+| File | Use |
+| --- | --- |
+| [`fit-test.stl`](enclosure/rev3/fit-test.stl) | Print this first to check the fit on your printer |
+| [`bottom.stl`](enclosure/rev3/bottom.stl) | Base |
+| [`top.stl`](enclosure/rev3/top.stl) | Lid for M3 nuts |
+| [`top-selftap.stl`](enclosure/rev3/top-selftap.stl) | Alternative lid without nuts; the screws cut their own thread |
+
+The [enclosure README](enclosure/rev3/README.md) has the printing and assembly
+steps. To change the fit, open the
+[OpenSCAD model](enclosure/rev3/enclosure.scad), adjust the values under *Fit*
+in the Customizer and export each half separately from the repository root:
+
+```sh
+openscad -D 'layout="bottom"' -o bottom.stl enclosure/rev3/enclosure.scad
+openscad -D 'layout="top"' -o top.stl enclosure/rev3/enclosure.scad
+```
+
+The mounting pattern and connector positions are specific to this PCB.
+
 ## Original project and credit
 
 [Greaseweazle](https://github.com/keirf/greaseweazle) was created by

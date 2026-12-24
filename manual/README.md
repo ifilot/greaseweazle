@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # Handleiding: Greaseweazle-EZ
 
-Dutch user manual for the Greaseweazle-EZ board, its enclosure (revision 2) and GreaseGUI, written in LaTeX. It uses the same A4 two-column layout and monochrome line drawings as the manual of the PICO Flasher in `pico-sst39sf0x0-programmer`.
+Dutch user manual for the Greaseweazle-EZ board, its enclosure (revision 3) and GreaseGUI, written in LaTeX. It uses the same A4 two-column layout and monochrome line drawings as the manual of the PICO Flasher in `pico-sst39sf0x0-programmer`.
 
 ## Building the PDF
 
@@ -35,7 +35,7 @@ make tekeningen                      # all views
 python3 render/render.py voorkant    # a single view
 ```
 
-`render/render.py` draws the case, board and screws from `../enclosure/rev2/assembled.blend`. The floppy drive and the laptop come from `render/props.py` and are pictograms. Set `BLENDER` to override the program; the default is the newest Windows installation, else `blender` on the `PATH`.
+`render/render.py` draws the case, board, screws and nuts from `../enclosure/rev3/assembled.blend`. The floppy drive and the laptop come from `render/props.py` and are pictograms. Set `BLENDER` to override the program; the default is the newest Windows installation, else `blender` on the `PATH`.
 
 The callout text is set in LaTeX and points to the generated anchors, so a re-render does not move a label away from its part.
 
